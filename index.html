@@ -6,14 +6,14 @@
 <title>Maria Azovkina 3D studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тихое портфолио — белый, мелкая типографика, предметы говорят сами
    IDEA: светлая версия каталога Surrealium: сетка из тонких линий, PNG-модели без карточек
    PICTURE: лента 3D-моделей, которые едут и вращаются; фото проектов с фестончатым краем
    COLOUR and TYPE: белый, чернила #1d1e16, линии #e2ded4, золото #b38d4a; Inter 200–500, всё строчными
    LAYOUT: шапка (имя · меню · ☰), лента, 4 раздела (сетка + проект), оверлей проекта, меню */
-:root{color-scheme:light;--ink:#1d1e16;--mute:#6f6c60;--line:#e2ded4;--gold:#b38d4a;--soft:#f2f0eb;--ph:#d6d0c2}
+:root{color-scheme:light;--ink:#1d1d1d;--mute:#707070;--line:#e3e3e3;--gold:#8c8c8c;--soft:#f2f2f2;--ph:#d2d2d2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:#fff;color:var(--ink);font:13px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -36,21 +36,34 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 </defs></svg>
 
 <style>
-.hdr{position:sticky;top:0;z-index:30;height:64px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;gap:20px}
+.hdr{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;gap:20px}
 .who{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
 .who b{font-weight:400;letter-spacing:.04em}
+.logo{height:26px;width:auto;display:block}
+.hdr{transition:background .3s,border-color .3s}
+.hdr .logo,.hdr .nav a,.hdr .burger i,.hdr .burger i::before,.hdr .burger i::after{transition:filter .3s,color .3s,background .3s}
+.hdr.on-video{background:transparent;border-bottom-color:transparent}
+.hdr.on-video .logo{filter:invert(1)}
+.hdr.on-video .nav a,.hdr.on-video .nav a[aria-current]{color:#fff}
+.hdr.on-video .burger i,.hdr.on-video .burger i::before,.hdr.on-video .burger i::after{background:#fff}
+.menu-open .hdr.on-video{background:#fff;border-bottom-color:var(--line)}
+.menu-open .hdr.on-video .logo{filter:none}.menu-open .hdr.on-video .nav a{color:var(--mute)}.menu-open .hdr.on-video .nav a[aria-current]{color:var(--ink)}
+.menu-open .hdr.on-video .burger i{background:transparent}.menu-open .hdr.on-video .burger i::before,.menu-open .hdr.on-video .burger i::after{background:var(--ink)}
+
+@media(max-width:600px){.logo{height:20px}}
 .nav{display:flex;gap:28px}
-.nav a{color:var(--mute);padding:8px 0}.nav a[aria-current]{color:var(--ink)}
+.nav a{color:var(--mute);padding:8px 0;position:relative}.nav a[aria-current]{color:var(--ink)}
+.nav a.u{padding-bottom:8px}.nav a.u::after{left:50%;right:auto;bottom:-8px;width:14px;height:15px;margin-left:-7px;background:url(img/star.png) center/contain no-repeat}
 .burger{justify-self:end;width:44px;height:44px;display:grid;place-items:center}
 .burger i,.burger i::before,.burger i::after{display:block;width:24px;height:1px;background:var(--ink);position:relative;content:"";transition:.25s}
 .burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
 .menu-open .burger i{background:transparent}.menu-open .burger i::before{top:0;transform:rotate(45deg)}.menu-open .burger i::after{top:0;transform:rotate(-45deg)}
 @media(max-width:900px){.nav{display:none}.hdr{grid-template-columns:1fr auto;padding:0 16px}.who span{display:none}}
-.menu{position:fixed;inset:64px 0 auto;z-index:29;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,7fr) minmax(0,4fr);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+.menu{position:fixed;inset:64px 0 auto;z-index:29;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
 .menu-open .menu{opacity:1;transform:none;pointer-events:auto}
 .menu section{padding:32px 0 24px;border-right:1px solid var(--line)}
 .menu .k{color:var(--gold);font-size:11px;letter-spacing:.1em;padding:0 40px 16px;display:block}
-.menu a.row{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:1px solid var(--line);font:300 clamp(22px,2.2vw,30px)/1.2 Inter,sans-serif;letter-spacing:-.02em}
+.menu a.row{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:1px solid var(--line);font:300 clamp(18px,1.7vw,23px)/1.2 Inter,sans-serif;letter-spacing:-.02em}
 .menu a.row:hover{background:var(--soft)}
 .menu a.row span{font-size:16px;color:var(--mute)}
 .menu .side a{display:block;padding:6px 40px;font-size:15px;color:var(--mute)}.menu .side a:hover{color:var(--ink)}
@@ -59,53 +72,48 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 @media(max-width:760px){.menu{grid-template-columns:1fr;max-height:calc(100vh - 64px);overflow:auto}.menu section{border-right:0;border-bottom:1px solid var(--line)}.menu a.row{padding:14px 16px}.menu .k,.menu .side a,.menu .lang{padding-inline:16px}}
 </style>
 <header class="hdr">
-  <a class="who" href="#top"><b data-t="name"></b><span class="mute" data-t="role"></span></a>
+  <a class="who" href="#top"><img class="logo" src="img/logo.png" alt="maria azovkina"></a>
   <nav class="nav" aria-label="main">
     <a href="#top" aria-current="page" class="u" data-t="studio"></a>
-    <a href="#production" data-soon data-t="prod"></a>
-    <a href="#about" data-soon data-t="about"></a>
+    <a href="#pick" data-t="navCheck"></a>
+    <a href="#faq" data-t="navFaq"></a>
     <a href="#contact" data-t="contact"></a>
   </nav>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="menu"><i></i></button>
 </header>
 <div class="menu" id="menu">
   <section><span class="k" data-t="studio"></span><div id="menuCats"></div></section>
-  <section><span class="k" data-t="prod"></span><div id="menuProd"></div></section>
   <section class="side" style="border-right:0"><span class="k" data-t="contact"></span>
-    <a href="#contact">instagram</a><a href="#contact">telegram</a><a href="#contact">email</a><a href="#about" data-soon data-t="about" style="color:var(--ink)"></a>
+    <a href="https://instagram.com/maria.azovkina" target="_blank" rel="noopener">instagram</a><a href="https://t.me/maria_azovkina" target="_blank" rel="noopener">telegram</a><a href="mailto:mariaazovkina@mail.ru">email</a>
   </section>
   <div class="lang"><button data-lang="ru" aria-pressed="true">РУ</button><span class="mute">/</span><button data-lang="en" aria-pressed="false">EN</button></div>
 </div>
 
 <style>
-.shot{position:relative;height:min(78vh,56vw);min-height:320px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot{position:relative;aspect-ratio:3/2;width:100%;background:#000;display:grid;place-items:center;overflow:hidden}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot.tri{display:grid;place-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);height:min(80vh,46vw)}
 .shot.tri figure{position:relative;margin:0;overflow:hidden;background:#111}
 @media(max-width:600px){.shot.tri{grid-template-columns:1fr;height:115vw}.shot.tri figure:not(:nth-child(2)){display:none}}
-.shot .ph2{border:1px dashed var(--ph);position:absolute;inset:24px 40px;display:grid;place-items:center;color:var(--mute);font-size:12px;letter-spacing:.06em}
+.shot .ph2{color:#5a5a5a;font-size:12px;letter-spacing:.08em}
 .hero{position:relative;height:clamp(220px,22vw,290px);overflow:hidden;border-bottom:1px solid var(--line)}
 .band{position:absolute;left:0;right:0;top:0;bottom:28px}
 .m{position:absolute;bottom:0;width:150px;height:180px;margin-left:-75px;transform-origin:50% 100%;cursor:pointer;will-change:transform}
 .m img,.m video{width:100%;height:100%;object-fit:contain;display:block}
 .m .ph{position:absolute;inset:8% 10% 4%}
-.m::after{content:"";position:absolute;left:22%;right:22%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(rgba(29,30,22,.16),transparent 70%)}
+.m::after{content:"";position:absolute;left:22%;right:22%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.16),transparent 70%)}
 .hcap{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:var(--mute);letter-spacing:.04em;transition:opacity .3s}
 @media(max-width:600px){.m{width:115px;height:140px;margin-left:-57px}.shot .ph2{inset:16px}}
 </style>
 <main id="top">
-<section class="shot" id="shot" aria-label="hero shot"><div class="ph2" data-t="shot"></div></section>
-<section class="hero" aria-label="models">
-  <img class="star" src="img/star.png" alt="" style="--s:28px;left:30%;top:14%" aria-hidden="true">
-  <img class="star" src="img/star.png" alt="" style="--s:16px;left:63%;top:22%;--d:1.3s" aria-hidden="true">
-  <img class="star" src="img/star.png" alt="" style="--s:22px;left:84%;top:10%;--d:2s" aria-hidden="true">
-  <img class="star" src="img/star.png" alt="" style="--s:13px;left:12%;top:58%;--d:.7s" aria-hidden="true">
-  <div class="band" id="band"></div>
-</section>
+<section class="shot" id="shot" aria-label="hero shot"><span class="ph2" data-t="shot"></span></section>
 
 <style>
 .sec-head{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 40px 20px}
-.sec-head h2{font-size:30px;display:flex;gap:8px;align-items:flex-start}
+.sec-head h2{font:300 25px/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.sec-head{align-items:center}.sec-head button{margin-top:0}
+#sections>section{margin-top:96px}#sections>section:first-child{margin-top:28px}#sections>section:first-child .sec-head{padding-right:250px}
+@media(max-width:600px){#sections>section{margin-top:72px}}
 .sec-head h2 sup{font-size:11px;color:var(--gold);letter-spacing:0;font-weight:400;margin-top:4px}
 .sec-head button{margin-top:12px}
 .sub{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid var(--line);padding-left:40px;font-size:11px;letter-spacing:.04em}
@@ -114,42 +122,148 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .grid .cell:nth-child(n+5){display:none}
 .open .grid .cell:nth-child(n+5){display:flex}
+section:not(.open) .grid .cell.empty{display:none}
 .cell:nth-child(n+5){border-top:1px solid var(--line)}
 .cell{scroll-snap-align:start;border-right:1px solid var(--line);display:flex;flex-direction:column;text-align:left;background:#fff}
 .cell .pic{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:14%}
 .cell .pic img,.cell .pic video{width:100%;height:100%;object-fit:contain;transition:transform .6s ease}
 .cell .pic .ph{width:56%;height:72%}
-.cell .pic::after{content:"";position:absolute;left:32%;right:32%;bottom:9%;height:10px;border-radius:50%;background:radial-gradient(rgba(29,30,22,.13),transparent 70%)}
+.cell .pic.has-cov{padding:0}.cell .pic.has-cov::after{display:none}
+.cell .pic img.cov{position:absolute;inset:0;object-fit:cover}
+.cell.locked{cursor:default}
+.cell.locked .pic img,.cell.locked .pic video{filter:blur(14px);transform:none!important}
+.cell.locked .pic::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.4'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='1.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+
+.bdg{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.04em;padding:5px 9px;border-radius:999px;z-index:1}
+.info-pins{position:relative;margin:0 0 10px;grid-column:1/-1}
+.lay .info-pins img,.info-pins img{position:static;display:block;width:100%;height:auto;border-radius:4px}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
+.pin i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink);flex:none}
+.pin b{font:400 11px/1 Inter,sans-serif;background:rgba(255,255,255,.92);padding:4px 7px;border-radius:999px;white-space:nowrap}
+.info-cap{grid-column:1/-1;font-size:11px;color:var(--mute);margin:-4px 0 14px;letter-spacing:.04em}
+.rows a{text-decoration:underline;text-underline-offset:3px}
+.cell .pic::after{content:"";position:absolute;left:32%;right:32%;bottom:9%;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.13),transparent 70%)}
 .cell:hover .pic img{transform:scale(1.04)}
 .cell .nm{padding:4px 20px 14px;font-size:13px}
 .cell .meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:13px 20px;font-size:11px;color:var(--mute);margin-top:auto}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cell:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:600px){.sec-head,.sub{padding-left:16px}.sec-head{padding-right:16px}}
 
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:clamp(220px,20vw,300px);grid-template-rows:minmax(0,1fr);border-bottom:1px solid var(--line);position:relative}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:clamp(330px,30vw,450px);grid-template-rows:minmax(0,1fr);border-bottom:1px solid var(--line);position:relative}
 .scal{--r:13px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:12px;
   -webkit-mask:radial-gradient(var(--r) at calc(100% - var(--r)) 50%,#000 98%,#0000) right/calc(2*var(--r)) calc(2*var(--r)) repeat-y,linear-gradient(#000 0 0) left/calc(100% - var(--r)) 100% no-repeat;
   mask:radial-gradient(var(--r) at calc(100% - var(--r)) 50%,#000 98%,#0000) right/calc(2*var(--r)) calc(2*var(--r)) repeat-y,linear-gradient(#000 0 0) left/calc(100% - var(--r)) 100% no-repeat}
 .scal{position:relative;overflow:hidden}.scal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .feat .txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px 40px}
 .feat .k{font-size:11px;letter-spacing:.1em;color:var(--mute)}
-.feat h3{font-size:28px}
+.feat h3{font:500 32px/1.15 'Cormorant Garamond',serif;letter-spacing:0}
 .feat p{font-size:15px;line-height:1.6;max-width:26em;margin:0}
 @media(max-width:760px){.feat{grid-template-columns:1fr;height:auto}.scal{aspect-ratio:4/3;-webkit-mask:none;mask:none}}
+.views{position:relative;height:0;z-index:3}.views .seg{position:absolute;right:40px;top:46px}
+#gallery{padding-top:50px}#gallery .chips{padding-right:260px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:8px 18px;border-radius:999px;color:var(--mute);font-size:12px;letter-spacing:.04em}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#gallery{margin-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 40px 28px}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--mute)}
+.chips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.grid.all{border-top:1px solid var(--line)}
+.grid.all .cell{display:flex!important;border-bottom:1px solid var(--line)}
+.grid.all .cell:nth-child(n+5){border-top:0}
+.empty{padding:40px;font-size:13px}
+@media(max-width:600px){.views .seg{right:16px;top:44px}.seg button{padding:7px 12px}#sections>section:first-child .sec-head{padding-right:190px}#gallery{padding-top:100px}.chips,#gallery .chips{padding:0 16px 20px}.bdg{left:8px;top:8px;font-size:9px;padding:4px 7px;white-space:nowrap;letter-spacing:.02em}.f-logo{width:62%}}
+.mat{margin-top:120px;border-top:1px solid var(--line)}
+.mat .sec-head{padding-top:48px}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tech>div{padding:32px 40px 40px;border-right:1px solid var(--line)}
+.tech>div:last-child{border-right:0}
+.tech h3{font-size:26px;margin-bottom:6px}
+.cubebox{height:250px;display:flex;align-items:flex-end;margin:0 0 28px}
+.cube{display:block;max-width:100%;height:auto;overflow:visible}
+@media(max-width:600px){.cubebox{height:auto}}
+.cube line,.cube path{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.cube .hid{stroke:var(--ph);stroke-dasharray:3 4}
+.cube .face{fill:var(--soft);stroke:none}
+.cube .dim{stroke:var(--mute)}
+.cube text{font:11px Inter,sans-serif;fill:var(--mute)}
+.tech .k{font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.tech p{font-size:14px;line-height:1.65;margin:16px 0}
+.tech dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:20px 0 0;font-size:13px}
+.tech dt{color:var(--mute)}.tech dd{margin:0}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.picker .q{padding:32px 40px 40px;border-right:1px solid var(--line)}
+.picker h3{font-size:22px;margin-bottom:18px}
+.picker label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.picker input{appearance:none;width:16px;height:16px;border:1px solid var(--mute);border-radius:3px;margin:0;flex:none;display:grid;place-items:center}
+.picker input:checked{background:var(--ink);border-color:var(--ink)}
+.picker input:checked::after{content:"";width:8px;height:4px;border:1.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.picker .res{padding:32px 40px 40px;display:flex;flex-direction:column;gap:14px}
+.picker .res b{font:300 44px/1.1 Inter,sans-serif;letter-spacing:-.02em}
+.picker .res p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+.meter{display:flex;height:4px;background:var(--soft);border-radius:2px;overflow:hidden}.meter i{background:var(--ink);transition:width .3s}
+.meter-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);letter-spacing:.06em}
+.seam{padding:28px 40px;font-size:13px;line-height:1.7;border-bottom:1px solid var(--line)}
+.seam b{font-weight:500}
+@media(max-width:760px){.tech,.picker{grid-template-columns:1fr}.tech>div,.picker .q{border-right:0;border-bottom:1px solid var(--line);padding:24px 16px}.picker .res,.seam{padding:24px 16px}}
+
 </style>
+<div class="views"><div class="seg" role="tablist"><button data-view="sections" aria-pressed="true" data-t="vSections"></button><button data-view="gallery" aria-pressed="false" data-t="vGallery"></button></div></div>
 <div id="sections"></div>
+<div id="gallery" hidden><div class="chips" id="chips"></div><div class="grid all" id="gGrid"></div><p class="empty mute" id="gEmpty" hidden data-t="gEmpty"></p></div>
+
+<section class="mat" id="materials">
+  <div class="sec-head"><h2 data-t="matTitle"></h2></div>
+  <div class="tech">
+    <div><div class="cubebox"><svg class="cube" data-cube="298,164,300" aria-hidden="true"></svg></div><h3 data-t="slaName"></h3><p data-t="slaText"></p>
+      <dl><dt data-t="lField"></dt><dd>298 × 164 × 300 мм</dd><dt data-t="lSurf"></dt><dd data-t="slaSurf"></dd><dt data-t="lMat"></dt><dd>Tough Resin, High Clear Resin, Clear Resin, ABS Like Resin</dd></dl></div>
+    <div><div class="cubebox"><svg class="cube" data-cube="300,300,300" aria-hidden="true"></svg></div><h3 data-t="fdmName"></h3><p data-t="fdmText"></p>
+      <dl><dt data-t="lField"></dt><dd>300 × 300 × 300 мм</dd><dt data-t="lSurf"></dt><dd data-t="fdmSurf"></dd><dt data-t="lMat"></dt><dd>PETG, ABS, PLA</dd></dl></div>
+  </div>
+  <div class="seam" data-t="seam"></div>
+  <div class="picker" id="pick">
+    <div class="q"><h3 data-t="pickTitle"></h3><div id="checks"></div></div>
+    <div class="res" aria-live="polite"><span class="k mute" data-t="pickFits"></span><b id="pickRes"></b><div class="meter"><i id="pickBar" style="width:50%"></i></div><div class="meter-l"><span>SLA</span><span>FDM</span></div><p id="pickNote"></p></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="sec-head"><h2 data-t="faqTitle"></h2></div>
+  <div class="faq-list" id="faqList"></div>
+</section>
 
 <style>
-.foot{display:grid;grid-template-columns:1fr auto;gap:20px;padding:40px;border-bottom:1px solid var(--line)}
-.foot .links{display:flex;gap:24px;flex-wrap:wrap}
-.foot .links a{color:var(--mute)}.foot .links a:hover{color:var(--ink)}
-.foot small{grid-column:1/-1;color:var(--mute);font-size:11px}
-@media(max-width:600px){.foot{grid-template-columns:1fr;padding:32px 16px}}
+.faq{margin-top:120px;border-top:1px solid var(--line)}.faq .sec-head{padding-top:48px}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:0 40px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font:300 20px/1.35 Inter,sans-serif;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:300;color:var(--mute);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 0 26px;max-width:46em;font-size:15px;line-height:1.65;color:var(--mute)}
+@media(max-width:600px){.faq details{padding:0 16px}.faq summary{font-size:17px}}
+.foot{margin-top:120px;border-top:1px solid var(--line);background:var(--soft)}
+.f-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding:72px 40px 56px;border-bottom:1px solid var(--line)}
+.f-logo{width:min(100%,640px);height:auto;display:block;grid-column:1/-1}
+.f-say{margin:0;font:300 22px/1.4 Inter,sans-serif;letter-spacing:-.01em;max-width:30em}
+.f-mail{font-size:14px;white-space:nowrap}
+.f-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.f-cols>div{padding:32px 40px 40px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.f-cols>div:last-child{border-right:0}
+.f-cols .k{font-size:11px;letter-spacing:.1em;color:var(--mute);margin-bottom:6px}
+#fCats,#fProd{display:flex;flex-direction:column;gap:10px}.f-cols a{font-size:14px;color:var(--ink)}.f-cols a:hover{color:var(--mute)}
+.f-bot{display:flex;justify-content:space-between;gap:20px;padding:20px 40px;font-size:11px;color:var(--mute);letter-spacing:.04em}
+@media(max-width:900px){.f-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.f-cols>div:nth-child(2){border-right:0}.f-cols>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.f-logo{width:62%}.f-say{font-size:18px}.f-top{grid-template-columns:1fr;padding:40px 16px 36px}.f-cols>div{padding:24px 16px}.f-bot{padding:16px;flex-wrap:wrap}}
 </style>
 <footer class="foot" id="contact">
-  <div><b style="font-weight:400" data-t="name"></b> <span class="mute" data-t="role"></span></div>
-  <div class="links"><a href="#contact">instagram</a><a href="#contact">telegram</a><a href="#contact">email</a></div>
-  <small data-t="draft"></small>
+  <div class="f-top"><img class="f-logo" src="img/logo.png" alt="maria azovkina"><p class="f-say" data-t="fSay"></p><a class="f-mail u" href="mailto:mariaazovkina@mail.ru">mariaazovkina@mail.ru</a></div>
+  <div class="f-cols">
+    <div><span class="k" data-t="studio"></span><div id="fCats"></div></div>
+    <div><span class="k" data-t="fInfo"></span><a href="#materials" data-t="matTitle"></a><a href="#pick" data-t="navCheck"></a><a href="#faq" data-t="navFaq"></a></div>
+    <div><span class="k" data-t="contact"></span><a href="https://instagram.com/maria.azovkina" target="_blank" rel="noopener">@maria.azovkina</a><a href="https://t.me/maria_azovkina" target="_blank" rel="noopener">t.me/maria_azovkina</a><a href="mailto:mariaazovkina@mail.ru">mariaazovkina@mail.ru</a></div>
+  </div>
+  <div class="f-bot"><span>© 2026 maria azovkina</span><span data-t="fCity"></span><a href="#top" data-t="fUp"></a></div>
 </footer>
 </main>
 
@@ -164,6 +278,8 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 .lay button:first-child .ph{width:30%;height:80%}
 .lay img,.lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .lay button:first-child img,.lay button:first-child video{object-fit:contain}
+.lay img[src$="-spin.webp"]{object-fit:contain;padding:6%;box-sizing:border-box}
+.lay button:has(img[src$="-spin.webp"]){background:#fff;border:1px solid var(--line,#eee)}
 .lay button:hover img{transform:scale(1.02)}
 .lb{position:fixed;inset:0;z-index:70;background:#fff;display:none;place-items:center;padding:64px 80px}
 .lb.on{display:grid}
@@ -201,12 +317,12 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 <script>
 {
 const T = {
-  ru:{name:'мария азовкина',role:'— художник-постановщик и 3d-художник',studio:'3d-студия',prod:'продакшн-дизайн',about:'обо мне',contact:'контакты',all:'все работы  ↓',less:'свернуть  ↑',sub:'моделирование · печать · отделка',project:'проект',view:'смотреть проект  →',photo:'фото / кадр из проекта',close:'×',prev:'←  предыдущий',next:'следующий проект  →',soon:'раздел скоро появится',
-      rProject:'проект',rFormat:'формат',rYear:'год',rDone:'что сделано',rTeam:'команда',noText:'Контекст проекта: для чего сделан предмет, какая была задача и что получилось в кадре.',
-      prodItems:['короткие метры','реклама','клипы'],g:['3d','кадр','кадр','процесс','процесс','печать','на площадке'],draft:'Черновик: тексты и картинки заполняются в data.json.',shot:'херо-шот · фото или видео'},
-  en:{name:'maria azovkina',role:'— production designer & 3d artist',studio:'3d studio',prod:'production design',about:'about',contact:'contact',all:'all works  ↓',less:'collapse  ↑',sub:'modeling · printing · finishing',project:'project',view:'view project  →',photo:'photo / still from the project',close:'×',prev:'←  previous',next:'next project  →',soon:'coming soon',
-      rProject:'project',rFormat:'format',rYear:'year',rDone:'what was done',rTeam:'team',noText:'Project context: what the piece was made for, what the brief was and how it played on screen.',
-      prodItems:['short films','commercials','music videos'],g:['3d','still','still','process','process','print','on set'],draft:'Draft: texts and images are filled in data.json.',shot:'hero shot · photo or video'}
+  ru:{navCheck:'чек-лист',navFaq:'вопросы',faqTitle:'вопросы',soonRel:'скоро релиз',faq:[["С чего начать?", "Пришлите эскиз, референсы или готовую 3D-модель (STL, OBJ, FBX) и расскажите, где предмет будет жить: в кадре, на сцене или в руках. Если модели нет — смоделируем с нуля."], ["Какой максимальный размер?", "Одной деталью без шва — до 298 × 164 × 300 мм на SLA и до 300 × 300 × 300 мм на FDM. Всё, что больше, собираем из частей и прячем швы при отделке."], ["Сколько это стоит?", "Цена зависит от размера, технологии печати и отделки. Считаем по эскизу или брифу — напишите, и мы назовём стоимость."], ["Сколько по времени?", "Зависит от сложности и отделки. Срочные задачи тоже берём: например, герб для сериала «ИИнга» сделали меньше чем за 24 часа."], ["Делаете покраску и отделку?", "Да: шлифовка, покраска, роспись, состаривание, имитация металла, золота, камня, мрамора и стекла."], ["Можно сделать тираж?", "Да, небольшие серии — например, набор из 25 брелоков."]],name:'мария азовкина',role:'— художник-постановщик и 3d-художник',studio:'3d-студия',prod:'продакшн-дизайн',about:'обо мне',contact:'контакты',all:'все работы  ↓',less:'свернуть  ↑',sub:'моделирование · печать · отделка',project:'проект',view:'смотреть проект  →',photo:'фото / кадр из проекта',close:'×',prev:'←  предыдущий',next:'следующий проект  →',soon:'раздел скоро появится',
+      rProject:'проект',rFormat:'формат',rYear:'год',rDone:'что сделано',rPhoto:'фото',rLink:'кампания',rSpeed:'срок',infoCap:'что напечатано в кадре',rTech:'технология',rSize:'размер',rTeam:'команда',noText:'Контекст проекта: для чего сделан предмет, какая была задача и что получилось в кадре.',
+      prodItems:['короткие метры','реклама','клипы'],g:['3d','кадр','кадр','процесс','процесс','печать','на площадке'],draft:'Черновик: тексты и картинки заполняются в data.json.',shot:'херо-шот · фото или видео',vSections:'разделы',vGallery:'галерея',gAll:'все',gEmpty:'Пока нет работ с этим материалом.',mats:['металл','имитация стекла','силк-пластик','прозрачные пластики','состаренный металл','состаренное золото','имитация камня','имитация мрамора'],matTitle:'материалы и технологии',fSay:'Моделируем, печатаем и доводим до финиша предметы для кино, сцены, моды и брендов.',fWrite:'написать →',fInfo:'студия',fCity:'3d-студия',fUp:'наверх ↑',slaName:'фотополимерная печать (SLA)',slaText:'Жидкая смола застывает слой за слоем под светом. Самые тонкие детали и гладкая поверхность почти без видимых слоёв — для крупного плана, украшений и мелких элементов.',fdmName:'печать пластиковой нитью (FDM)',fdmText:'Пластиковая нить плавится и укладывается слоями. Прочнее, дешевле и быстрее на крупных предметах; слои заметнее, поэтому поверхность доводим шлифовкой и покраской.',lField:'поле печати',lSurf:'поверхность',lMat:'материалы',slaSurf:'гладкая, глянец или мат после отделки',fdmSurf:'матовая, слоистая — под покраску',soonList:'список скоро появится',seam:'<b>Без шва</b> печатаем одной деталью до 298 × 164 × 300 мм на SLA и до 300 × 300 × 300 мм на FDM. Всё, что больше, собираем из частей и прячем швы при отделке.',pickTitle:'какая технология подойдёт',pickFits:'подойдёт',checks:[['close','крупный план'],['fine','тонкая деталь'],['wide','общий план'],['rush','очень сжатые сроки'],['big','большой объект (больше 30 см по одной из осей)'],['gloss','глянцевая поверхность'],['matte','матовая поверхность'],['cheap','нужно дешевле'],['budget','есть бюджет']],pickNone:'Отметьте, что важно для проекта.',pickBoth:'SLA или FDM',pickBothN:'Подойдут обе технологии — решим вместе по эскизу.',pickSla:'Тонкие детали и гладкая поверхность важнее цены и скорости.',pickFdm:'Размер, скорость и бюджет важнее мелких деталей.',pickBig:' Предмет больше поля печати — соберём из частей, швы спрячем при отделке.'},
+  en:{navCheck:'checklist',navFaq:'faq',faqTitle:'questions',soonRel:'coming soon',faq:[["Where do we start?", "Send a sketch, references or a ready 3D model (STL, OBJ, FBX) and tell us where the piece will live: on camera, on stage or in hand. No model yet? We will model it from scratch."], ["What is the maximum size?", "In one seamless piece — up to 298 × 164 × 300 mm on SLA and 300 × 300 × 300 mm on FDM. Anything larger is assembled from parts with the seams hidden in finishing."], ["How much does it cost?", "The price depends on size, print technology and finishing. We quote from a sketch or brief — get in touch."], ["How long does it take?", "It depends on complexity and finishing. Rush jobs are welcome too: the crest for the series “IInga” was made in under 24 hours."], ["Do you paint and finish?", "Yes: sanding, painting, hand painting, ageing, and metal, gold, stone, marble and glass imitation."], ["Can you make a small run?", "Yes, small series — for example, a set of 25 keychains."]],name:'maria azovkina',role:'— production designer & 3d artist',studio:'3d studio',prod:'production design',about:'about',contact:'contact',all:'all works  ↓',less:'collapse  ↑',sub:'modeling · printing · finishing',project:'project',view:'view project  →',photo:'photo / still from the project',close:'×',prev:'←  previous',next:'next project  →',soon:'coming soon',
+      rProject:'project',rFormat:'format',rYear:'year',rDone:'what was done',rPhoto:'photo',rLink:'campaign',rSpeed:'timing',infoCap:'what was printed in the shot',rTech:'technology',rSize:'size',rTeam:'team',noText:'Project context: what the piece was made for, what the brief was and how it played on screen.',
+      prodItems:['short films','commercials','music videos'],g:['3d','still','still','process','process','print','on set'],draft:'Draft: texts and images are filled in data.json.',shot:'hero shot · photo or video',vSections:'sections',vGallery:'gallery',gAll:'all',gEmpty:'No works with this material yet.',mats:['metal','glass imitation','silk plastic','clear plastics','aged metal','aged gold','stone imitation','marble imitation'],matTitle:'materials & technologies',fSay:'We model, print and finish objects for film, stage, fashion and brands.',fWrite:'get in touch →',fInfo:'studio',fCity:'3d studio',fUp:'back to top ↑',slaName:'resin printing (SLA)',slaText:'Liquid resin cures layer by layer under light. The finest details and a smooth surface with almost no visible layers — for close-ups, jewellery and small parts.',fdmName:'filament printing (FDM)',fdmText:'Plastic filament is melted and laid down in layers. Stronger, cheaper and faster for large objects; layers are more visible, so we finish the surface by sanding and painting.',lField:'build volume',lSurf:'surface',lMat:'materials',slaSurf:'smooth, gloss or matte after finishing',fdmSurf:'matte, layered — ready for paint',soonList:'list coming soon',seam:'<b>Seamless</b> in one piece up to 298 × 164 × 300 mm on SLA and up to 300 × 300 × 300 mm on FDM. Anything larger is assembled from parts with the seams hidden in finishing.',pickTitle:'which technology fits',pickFits:'best fit',checks:[['close','close-up'],['fine','fine detail'],['wide','wide shot'],['rush','very tight deadline'],['big','large object (over 30 cm on any axis)'],['gloss','glossy surface'],['matte','matte surface'],['cheap','needs to be cheaper'],['budget','budget is there']],pickNone:'Tick what matters for the project.',pickBoth:'SLA or FDM',pickBothN:'Both would work — we will decide together from the sketch.',pickSla:'Fine detail and a smooth surface matter more than price and speed.',pickFdm:'Size, speed and budget matter more than fine detail.',pickBig:' The piece is larger than the build volume — we will assemble it from parts and hide the seams.'}
 };
 let lang = 'ru';
 try { lang = localStorage.getItem('lang') || 'ru'; } catch (e) {}
@@ -214,31 +330,37 @@ let D = {categories:[], projects:[]};
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = p => (p && p[lang]) || (p && p.ru) || {};
+const cover = p => p.cardPh ? null : p.cover || p.photo || (p.gallery && p.gallery[0]) || (p.info && p.info.src);
+const TT = p => p.locked ? T[lang].soonRel : L(p).title;
+const cardMedia = p => (!p.png && !p.video && cover(p)) ? '<img class="cov" src="' + esc(cover(p)) + '" alt="' + esc(TT(p)) + '" loading="lazy">' : media(p);
+const badge = p => p.badge ? '<span class="bdg">' + esc(p.badge[lang] || p.badge.ru) + '</span>' : '';
 const media = (p, spin) => p.video ? '<video src="' + esc(p.video) + '" muted loop playsinline preload="metadata"' + (p.png ? ' poster="' + esc(p.png) + '"' : '') + '></video>'
-  : (spin && p.spin) ? '<img src="' + esc(p.spin) + '" alt="' + esc(L(p).title) + '">'
-  : p.png ? '<img src="' + esc(p.png) + '" alt="' + esc(L(p).title) + '" loading="lazy"' + (p.spin ? ' data-spin="' + esc(p.spin) + '" data-still="' + esc(p.png) + '"' : '') + '>' : '<div class="ph">PNG</div>';
+  : (spin && p.spin) ? '<img src="' + esc(p.spin) + '" alt="' + esc(TT(p)) + '">'
+  : p.png ? '<img src="' + esc(p.png) + '" alt="' + esc(TT(p)) + '" loading="lazy"' + (p.spin ? ' data-spin="' + esc(p.spin) + '" data-still="' + esc(p.png) + '"' : '') + '>' : '<div class="ph">PNG</div>';
 const toast = $('#toast'); let tt;
 const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200); };
 
 function renderStatic() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
-  $('#menuCats').innerHTML = D.categories.map(c => '<a class="row" href="#' + c.id + '">' + esc(c[lang]) + '<span>→</span></a>').join('');
-  $('#menuProd').innerHTML = t.prodItems.map(s => '<a class="row" href="#production" data-soon>' + esc(s) + '<span>→</span></a>').join('');
+  document.querySelectorAll('[data-t]').forEach(el => { if (el.dataset.t === 'seam') el.innerHTML = t.seam; else el.textContent = t[el.dataset.t]; });
+  renderPicker();
+  $('#fCats').innerHTML = D.categories.map(c => '<a href="#' + c.id + '">' + esc(c[lang]) + '</a>').join('');
+  $('#faqList').innerHTML = t.faq.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
+  $('#menuCats').innerHTML = D.categories.map(c => '<a class="row" href="#' + c.id + '">' + esc(c[lang]) + '<span>→</span></a>').join('') + '<a class="row" href="#materials">' + esc(t.matTitle) + '<span>→</span></a>' + '<a class="row" href="#pick">' + esc(t.navCheck) + '<span>→</span></a><a class="row" href="#faq">' + esc(t.navFaq) + '<span>→</span></a>';
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 }
 function renderSections() {
   const t = T[lang];
   $('#sections').innerHTML = D.categories.map(c => {
-    const list = D.projects.filter(p => p.cat === c.id);
+    const all = D.projects.filter(p => p.cat === c.id), has = p => !!(p.png || p.spin || p.video);
+    const list = all.filter(has).concat(all.filter(p => !has(p))), shown = Math.min(4, all.filter(has).length);
     const f = list.find(p => p.featured);
     const n = String(list.length).padStart(2, '0');
     return '<section id="' + c.id + '" data-cat="' + c.id + '">' +
-      '<div class="sec-head"><h2>' + esc(c[lang]) + '<sup>' + n + '</sup></h2>' + (list.length > 4 ? '<button class="u" data-toggle>' + t.all + '</button>' : '') + '</div>' +
-      '<div class="grid">' + list.map(p => '<button class="cell" data-p="' + p.id + '"><div class="pic">' + media(p) + '</div><div class="nm">' + esc(L(p).title) + '</div><div class="meta"><span>' + esc(c[lang]) + '</span><span>' + esc(p.year || '—') + '</span></div></button>').join('') + '</div>' +
-      (f ? '<div class="feat"><div class="scal">' + (f.photo ? '<img src="' + esc(f.photo) + '" alt="">' : t.photo) + '</div><div class="txt"><span class="k">' + t.project + '</span><h3>' + esc(L(f).title) + (L(f).client ? ' · ' + esc(L(f).client) : '') + '</h3><p>' + esc(L(f).text || t.noText) + '</p><button class="u" data-p="' + f.id + '">' + t.view + '</button></div>' +
-        '<img class="star" src="img/star.png" alt="" style="--s:22px;right:8%;top:12%" aria-hidden="true"></div>' : '') +
+      '<div class="sec-head"><h2>' + esc(c[lang]) + '</h2>' + (list.length > shown ? '<button class="u" data-toggle>' + t.all + '</button>' : '') + '</div>' +
+      '<div class="grid">' + list.map(p => '<button class="cell' + (has(p) ? '' : ' empty') + (p.locked ? ' locked' : '') + '"' + (p.locked ? ' data-locked' : ' data-p="' + p.id + '"') + '><div class="pic' + (!p.png && !p.video && cover(p) ? ' has-cov' : '') + '">' + cardMedia(p) + badge(p) + '</div><div class="nm">' + esc(TT(p)) + '</div><div class="meta"><span>' + esc(p.locked ? '—' : (p.label || L(p).client || '—')) + '</span><span>' + esc(p.year || '—') + '</span></div></button>').join('') + '</div>' +
+      (f ? '<div class="feat"><div class="scal">' + (f.photo ? '<img src="' + esc(f.photo) + '" alt=""' + (f.photoPos ? ' style="object-position:' + esc(f.photoPos) + '"' : '') + '>' : t.photo) + '</div><div class="txt"><span class="k">' + t.project + '</span><h3>' + esc(L(f).title) + (L(f).client ? ' · ' + esc(L(f).client) : '') + '</h3><p>' + esc(L(f).text || t.noText) + '</p><button class="u" data-p="' + f.id + '">' + t.view + '</button></div>' + '</div>' : '') +
     '</section>';
   }).join('');
 }
@@ -289,7 +411,7 @@ function tick(t) {
 
 // project overlay
 let cur = null, gi = 0;
-function gallery(p) { const g = [{kind:'3d'}].concat((p.gallery || []).map(s => ({kind:'img', src:s}))); if (!(p.gallery || []).length) while (g.length < 7) g.push({kind:'ph', i:g.length}); return g; }
+function gallery(p) { const g = (p.png || p.video || p.spin ? [{kind:'3d'}] : []).concat((p.gallery || []).map(s => ({kind:'img', src:s}))); if (!(p.gallery || []).length && !p.info) while (g.length < 7) g.push({kind:'ph', i:g.length}); return g; }
 function cellHtml(it, big) {
   const t = T[lang];
   if (it.kind === '3d') return media(cur, true);
@@ -298,7 +420,8 @@ function cellHtml(it, big) {
 }
 function showG() {
   const g = gallery(cur);
-  $('#lay').innerHTML = g.map((it, i) => '<button data-g="' + i + '" aria-label="' + (i + 1) + '">' + cellHtml(it) + '</button>').join('');
+  const inf = cur.info ? '<div class="info-pins"><img src="' + esc(cur.info.src) + '" alt="">' + cur.info.pins.map(q => '<span class="pin" style="left:' + q[0] + '%;top:' + q[1] + '%"><i></i><b>' + esc(lang === 'en' ? q[3] : q[2]) + '</b></span>').join('') + '</div><div class="info-cap">' + esc(T[lang].infoCap) + '</div>' : '';
+  $('#lay').innerHTML = inf + g.map((it, i) => '<button data-g="' + i + '" aria-label="' + (i + 1) + '">' + cellHtml(it) + '</button>').join('');
   $('#lay').querySelectorAll('video').forEach(v => v.play().catch(() => {}));
 }
 let lbOn = false;
@@ -314,23 +437,84 @@ function closeLB() { $('#lb').classList.remove('on'); lbOn = false; }
 function openP(id) {
   const p = D.projects.find(x => x.id === id); if (!p) return;
   cur = p; gi = 0; const t = T[lang], l = L(p), c = D.categories.find(c => c.id === p.cat);
-  const list = D.projects.filter(x => x.cat === p.cat), i = list.indexOf(p);
+  if (p.locked) return;
+  const list = D.projects.filter(x => x.cat === p.cat && !x.locked), i = list.indexOf(p);
   $('#pjCrumb').textContent = (c ? c[lang] : '') + '  ·  ' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
   $('#pjTitle').innerHTML = esc(l.title) + (l.client ? ' <span>· ' + esc(l.client) + '</span>' : '');
   $('#pjText').textContent = l.text || t.noText;
-  $('#pjRows').innerHTML = [[t.rProject, l.client], [t.rFormat, l.format], [t.rYear, p.year], [t.rDone, l.done], [t.rTeam, l.team]].map(r => '<div><span>' + r[0] + '</span><span>' + esc(r[1] || '—') + '</span></div>').join('');
+  $('#pjRows').innerHTML = [[t.rProject, l.client], [t.rFormat, l.format], [t.rYear, p.year], [t.rTech, l.tech || p.tech], [t.rSize, p.size], [t.rDone, l.done], [t.rTeam, l.team], [t.rPhoto, l.photoCredit]].filter(r => r[1] || ![t.rTech, t.rSize, t.rPhoto].includes(r[0])).map(r => '<div><span>' + r[0] + '</span><span>' + esc(r[1] || '—') + '</span></div>').join('')
+    + (p.badge ? '<div><span>' + t.rSpeed + '</span><span>' + esc(p.badge[lang] || p.badge.ru) + '</span></div>' : '')
+    + (p.link ? '<div><span>' + t.rLink + '</span><span><a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.link.replace(/^https?:\/\//, '').replace(/\/$/, '')) + ' ↗</a></span></div>' : '');
   $('#pjPrev').textContent = t.prev; $('#pjNext').textContent = t.next;
   $('#pjPrev').dataset.p = list[(i - 1 + list.length) % list.length].id; $('#pjNext').dataset.p = list[(i + 1) % list.length].id;
   showG(); $('#pj').classList.add('on'); document.body.style.overflow = 'hidden'; $('#pjClose').focus();
 }
 function closeP() { $('#pj').classList.remove('on'); document.body.style.overflow = ''; cur = null; }
 
+
+
+// isometric build-volume cubes, scale shared so sizes compare honestly
+function drawCubes() {
+  const S = 0.36, c30 = Math.cos(Math.PI / 6), s30 = 0.5;
+  document.querySelectorAll('svg[data-cube]').forEach(svg => {
+    const [W, D, H] = svg.dataset.cube.split(',').map(Number);
+    const P = (x, y, z) => [(x - y) * c30 * S, (x + y) * s30 * S - z * S];
+    const pts = {o:P(0,0,0), x:P(W,0,0), y:P(0,D,0), xy:P(W,D,0), z:P(0,0,H), xz:P(W,0,H), yz:P(0,D,H), xyz:P(W,D,H)};
+    const all = Object.values(pts), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+    const pad = 60, minX = Math.min(...xs) - pad, minY = Math.min(...ys) - 14;
+    const vw = Math.max(...xs) - minX + pad, vh = Math.max(...ys) - minY + 30;
+    svg.setAttribute('viewBox', minX + ' ' + minY + ' ' + vw + ' ' + vh); svg.setAttribute('width', vw); svg.setAttribute('height', vh);
+    const L = (a, b, cls) => '<line ' + (cls ? 'class="' + cls + '" ' : '') + 'x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+    const poly = arr => '<path class="face" d="M' + arr.map(p => p.join(' ')).join('L') + 'Z"/>';
+    const T = (p, s, dx, dy, a) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy) + '" text-anchor="' + (a || 'middle') + '">' + s + '</text>';
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    // visible: front-left (o..y), front-right (o..x) faces + top; hidden: back corner edges
+    // near corner is (W,D,0); edges from the far bottom corner o are hidden
+    let h = poly([pts.z, pts.xz, pts.xyz, pts.yz]);
+    h += L(pts.o, pts.x, 'hid') + L(pts.o, pts.y, 'hid') + L(pts.o, pts.z, 'hid');
+    h += L(pts.x, pts.xy) + L(pts.y, pts.xy) + L(pts.xy, pts.xyz) + L(pts.x, pts.xz) + L(pts.y, pts.yz) + L(pts.z, pts.xz) + L(pts.z, pts.yz) + L(pts.xz, pts.xyz) + L(pts.yz, pts.xyz);
+    h += T(mid(pts.y, pts.xy), W + ' мм', -10, 20, 'end') + T(mid(pts.x, pts.xy), D + ' мм', 10, 20, 'start') + T(mid(pts.y, pts.yz), H + ' мм', -10, 4, 'end');
+    svg.innerHTML = h;
+  });
+}
+
+// gallery view with material filters
+let view = 'sections', matF = null;
+function cellOf(p) { const c = D.categories.find(c => c.id === p.cat); return '<button class="cell' + (p.locked ? ' locked' : '') + '"' + (p.locked ? ' data-locked' : ' data-p="' + p.id + '"') + '><div class="pic' + (!p.png && !p.video && cover(p) ? ' has-cov' : '') + '">' + cardMedia(p) + badge(p) + '</div><div class="nm">' + esc(TT(p)) + '</div><div class="meta"><span>' + esc(p.locked ? '—' : (p.label || L(p).client || '—')) + '</span><span>' + esc(p.year || '—') + '</span></div></button>'; }
+function renderGallery() {
+  const t = T[lang];
+  $('#chips').innerHTML = '<button data-mat="" aria-pressed="' + (matF === null) + '">' + t.gAll + '</button>' + t.mats.map((m, i) => '<button data-mat="' + i + '" aria-pressed="' + (matF === i) + '">' + m + '</button>').join('');
+  const ruM = T.ru.mats; const list = D.projects.filter(p => matF === null ? (p.png || p.spin) : (p.materials || []).includes(ruM[matF]));
+  $('#gGrid').innerHTML = list.map(cellOf).join('');
+  $('#gEmpty').hidden = list.length > 0;
+}
+function setView(v) { view = v; $('#sections').hidden = v !== 'sections'; $('#gallery').hidden = v !== 'gallery'; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); if (v === 'gallery') renderGallery(); }
+// technology picker
+const PICK = {close:[2,0],fine:[2,0],wide:[0,1],rush:[0,1],big:[0,2],gloss:[1,0],matte:[0,1],cheap:[0,2],budget:[1,0]};
+let picked = new Set();
+function renderPicker() {
+  const t = T[lang];
+  $('#checks').innerHTML = t.checks.map(([k, n]) => '<label><input type="checkbox" data-pick="' + k + '"' + (picked.has(k) ? ' checked' : '') + '>' + esc(n) + '</label>').join('');
+  let a = 0, b = 0; picked.forEach(k => { a += PICK[k][0]; b += PICK[k][1]; });
+  let r, note;
+  if (!picked.size) { r = '—'; note = t.pickNone; }
+  else if (a === b) { r = t.pickBoth; note = t.pickBothN; }
+  else if (a > b) { r = 'SLA'; note = t.pickSla; }
+  else { r = 'FDM'; note = t.pickFdm; }
+  if (picked.has('big')) note += t.pickBig;
+  $('#pickRes').textContent = r; $('#pickNote').textContent = note;
+  $('#pickBar').style.width = (a + b ? Math.round(a / (a + b) * 100) : 50) + '%';
+}
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.pick; if (!k) return; if (e.target.checked) picked.add(k); else picked.delete(k); renderPicker(); });
+
 function setMenu(on) { document.body.classList.toggle('menu-open', on); $('#burger').setAttribute('aria-expanded', on); }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-soon]'); if (s) { e.preventDefault(); setMenu(false); say(T[lang].soon); return; }
   if (e.target.closest('#burger')) { setMenu(!document.body.classList.contains('menu-open')); return; }
   if (e.target.closest('.menu a')) setMenu(false);
-  const lb = e.target.closest('[data-lang]'); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem('lang', lang); } catch (er) {} renderStatic(); renderSections(); return; }
+  const lb = e.target.closest('[data-lang]'); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem('lang', lang); } catch (er) {} renderStatic(); renderSections(); renderGallery(); return; }
+  const vw = e.target.closest('[data-view]'); if (vw) { setView(vw.dataset.view); return; }
+  const mt = e.target.closest('[data-mat]'); if (mt) { matF = mt.dataset.mat === '' ? null : +mt.dataset.mat; renderGallery(); return; }
   const tg = e.target.closest('[data-toggle]'); if (tg) { const sec = tg.closest('section'); const o = sec.classList.toggle('open'); tg.textContent = o ? T[lang].less : T[lang].all; if (!o) sec.scrollIntoView(); return; }
   const ar = e.target.closest('[data-dir]'); if (ar) { const g = ar.closest('section').querySelector('.grid'); g.scrollBy({left: g.clientWidth / 2 * +ar.dataset.dir, behavior:'smooth'}); return; }
   const th = e.target.closest('[data-g]'); if (th) { gi = +th.dataset.g; showLB(); return; }
@@ -348,12 +532,14 @@ document.addEventListener('keydown', e => {
   if (lbOn && e.key === 'ArrowLeft') { const n = gallery(cur).length; gi = (gi - 1 + n) % n; showLB(); }
 });
 
-fetch('data.json').then(r => r.json()).then(d => { D = d; }).catch(() => {}).finally(() => {
-  renderStatic(); renderSections(); renderBand();
-  const hs = D.heroShot; if (hs && hs.imgs && hs.imgs.length) { $('#shot').classList.add('tri'); $('#shot').innerHTML = hs.imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''); } else if (hs && (hs.video || hs.img)) $('#shot').innerHTML = hs.video ? '<video src="' + esc(hs.video) + '" autoplay muted loop playsinline' + (hs.poster ? ' poster="' + esc(hs.poster) + '"' : '') + '></video>' : '<img src="' + esc(hs.img) + '" alt="">';
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tick(); cancelAnimationFrame(raf); } else tick();
+fetch('data.json').then(r => r.json()).then(d => { d.projects = d.projects.filter(p => !p.hidden); D = d; }).catch(() => {}).finally(() => {
+  renderStatic(); renderSections(); renderGallery(); drawCubes();
+  const hs = $('#shot') && D.heroShot; if (hs && hs.imgs && hs.imgs.length) { $('#shot').classList.add('tri'); $('#shot').innerHTML = hs.imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''); } else if (hs && (hs.video || hs.img)) $('#shot').innerHTML = hs.video ? '<video src="' + esc(hs.video) + '" autoplay muted loop playsinline' + (hs.poster ? ' poster="' + esc(hs.poster) + '"' : '') + '></video>' : '<img src="' + esc(hs.img) + '" alt="">';
 });
 }
+
+// header over hero video
+(function(){ const h = document.querySelector('.hdr'); const upd = () => { const v = document.querySelector('.shot'); if (!v) return; const r = v.getBoundingClientRect(), hh = h.offsetHeight; h.classList.toggle('on-video', r.top < hh - 1 && r.bottom > hh / 2); }; addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); setTimeout(upd, 500); })();
 </script>
 </body>
 </html>

@@ -1,4 +1,9 @@
 {
+ "heroShot": {
+  "video": "img/hero-dentist.mp4",
+  "poster": "img/hero-dentist.jpg",
+  "caption": "«Боятся ли дантисты ходить на работу» — реквизит: шахматы, банки, золотой кастет"
+ },
  "categories": [
   {
    "id": "jewelry",
@@ -9,6 +14,11 @@
    "id": "stage",
    "ru": "сценические элементы",
    "en": "stage pieces"
+  },
+  {
+   "id": "collection",
+   "ru": "своя коллекция",
+   "en": "own collection"
   },
   {
    "id": "props",
@@ -77,7 +87,8 @@
     "done": "modeling, printing, painting",
     "team": ""
    },
-   "spin": "img/halo-spin.webp"
+   "spin": "img/halo-spin.webp",
+   "label": "Suzanna Bars"
   },
   {
    "id": "showme",
@@ -109,25 +120,41 @@
     "done": "modeling, size and fastening tests, chemical silvering",
     "team": "costume designer — @http.xtyqt"
    },
-   "spin": "img/showme-spin.webp"
+   "spin": "img/showme-spin.webp",
+   "materials": [
+    "металл"
+   ],
+   "label": "Alesya Kafelnikova"
   },
   {
    "id": "jewelry-1",
    "cat": "jewelry",
-   "png": "",
+   "png": "img/bracelets.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/bracelet-round-spin.webp",
+    "img/bracelet-thin-spin.webp"
+   ],
    "ru": {
-    "title": "этнические украшения сати 2",
-    "client": "",
-    "text": ""
+    "title": "этнические браслеты",
+    "client": "Sati Kazanova",
+    "text": "",
+    "done": "прозрачный silk PETG"
    },
    "en": {
-    "title": "SATI ethnic jewelry 2",
-    "client": "",
-    "text": ""
-   }
+    "title": "ethnic bracelets",
+    "client": "Sati Kazanova",
+    "text": "",
+    "done": "transparent silk PETG"
+   },
+   "label": "Sati Kazanova",
+   "spin": "img/bracelets-spin.webp",
+   "materials": [
+    "силк-пластик",
+    "прозрачные пластики"
+   ],
+   "tech": "FDM"
   },
   {
    "id": "souffle",
@@ -140,14 +167,19 @@
    "gallery": [],
    "ru": {
     "title": "souffle",
-    "client": "",
+    "client": "Alesya Kafelnikova",
     "text": ""
    },
    "en": {
     "title": "souffle",
-    "client": "",
+    "client": "Alesya Kafelnikova",
     "text": ""
-   }
+   },
+   "materials": [
+    "металл"
+   ],
+   "label": "Alesya Kafelnikova",
+   "locked": true
   },
   {
    "id": "stage-1",
@@ -157,33 +189,44 @@
    "year": "",
    "gallery": [],
    "ru": {
-    "title": "этнические украшения для сати",
-    "client": "",
+    "title": "этнические украшения",
+    "client": "Sati Kazanova",
     "text": ""
    },
    "en": {
-    "title": "ethnic ornaments for SATI",
-    "client": "",
+    "title": "ethnic ornaments",
+    "client": "Sati Kazanova",
     "text": ""
-   }
+   },
+   "label": "Sati Kazanova"
   },
   {
    "id": "stage-2",
    "cat": "stage",
-   "png": "",
+   "png": "img/sati-stand.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/sati-stands-petg-spin.webp"
+   ],
    "ru": {
-    "title": "стойка для микрофона для сати",
-    "client": "",
-    "text": ""
+    "title": "стойка для микрофона",
+    "client": "Sati Kazanova",
+    "text": "",
+    "done": "прозрачный silk PETG"
    },
    "en": {
-    "title": "microphone stand for SATI",
-    "client": "",
-    "text": ""
-   }
+    "title": "microphone stand",
+    "client": "Sati Kazanova",
+    "text": "",
+    "done": "transparent silk PETG"
+   },
+   "label": "Sati Kazanova",
+   "spin": "img/sati-stand-spin.webp",
+   "materials": [
+    "силк-пластик",
+    "прозрачные пластики"
+   ]
   },
   {
    "id": "stage-3",
@@ -194,22 +237,24 @@
    "gallery": [],
    "ru": {
     "title": "органическое украшение для стойки микрофона",
-    "client": "",
+    "client": "Ваня Дмитриенко",
     "text": ""
    },
    "en": {
     "title": "organic microphone stand ornament",
-    "client": "",
+    "client": "Vanya Dmitrienko",
     "text": ""
-   }
+   },
+   "label": "Ваня Дмитриенко",
+   "hidden": true
   },
   {
    "id": "medal",
    "cat": "props",
    "featured": false,
    "hero": true,
-   "png": "img/medal.png",
-   "spin": "img/medal-spin.webp",
+   "png": "img/medal2.png",
+   "spin": "img/medal2-spin.webp",
    "video": "",
    "year": "2026",
    "gallery": [],
@@ -228,7 +273,11 @@
     "format": "film prop",
     "done": "SLA printing, aged-gold paint, distressing",
     "team": ""
-   }
+   },
+   "materials": [
+    "состаренное золото"
+   ],
+   "label": "—"
   },
   {
    "id": "sphere",
@@ -240,39 +289,56 @@
    "gallery": [],
    "ru": {
     "title": "гибкая обрешетка для шара",
-    "client": "",
+    "client": "к/ф «Зачарованная»",
     "text": "Изготавливали два варианта: один гибкий, другой нет.",
     "format": "реквизит для кино",
     "done": "печать PETG и TPU, покраска, состаривание"
    },
    "en": {
     "title": "flexible lattice for a sphere",
-    "client": "",
+    "client": "film “Enchanted”",
     "text": "We made two versions: one flexible, one rigid.",
     "format": "film prop",
     "done": "PETG and TPU printing, painting, distressing"
    },
-   "spin": "img/frame-spin.webp"
+   "spin": "img/frame-spin.webp",
+   "materials": [
+    "состаренный металл"
+   ],
+   "label": "к/ф Зачарованная"
   },
   {
    "id": "crest",
    "cat": "props",
    "featured": false,
    "hero": true,
-   "png": "",
+   "png": "img/crest.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/crest-1.jpg",
+    "img/crest-2.jpg",
+    "img/crest-3.jpg",
+    "img/crest-4.jpg",
+    "img/crest-5.jpg"
+   ],
    "ru": {
     "title": "герб с рыбой",
-    "client": "",
+    "client": "сериал «ИИнга»",
     "text": ""
    },
    "en": {
     "title": "fish crest",
-    "client": "",
+    "client": "“IInga” series",
     "text": ""
-   }
+   },
+   "label": "сериал «ИИнга»",
+   "badge": {
+    "ru": "сделано меньше чем за 24 часа",
+    "en": "made in under 24 hours"
+   },
+   "tech": "FDM",
+   "spin": "img/crest-spin.webp"
   },
   {
    "id": "cosmonaut",
@@ -285,14 +351,18 @@
    "gallery": [],
    "ru": {
     "title": "космонавт",
-    "client": "",
+    "client": "«Мой папа космонавт»",
     "text": ""
    },
    "en": {
     "title": "cosmonaut",
-    "client": "",
+    "client": "“My Dad the Cosmonaut”",
     "text": ""
-   }
+   },
+   "materials": [
+    "металл"
+   ],
+   "label": "Мой папа космонавт"
   },
   {
    "id": "venus",
@@ -306,13 +376,23 @@
    "ru": {
     "title": "венера с кошкой",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "FDM-печать, имитация мрамора",
+    "format": "инсталляция"
    },
    "en": {
     "title": "venus with a cat",
     "client": "",
-    "text": ""
-   }
+    "text": "",
+    "done": "FDM print, marble imitation",
+    "format": "installation"
+   },
+   "materials": [
+    "имитация мрамора"
+   ],
+   "tech": "FDM",
+   "size": "135 см",
+   "hidden": true
   },
   {
    "id": "statue",
@@ -324,13 +404,20 @@
    "ru": {
     "title": "античная статуэтка",
     "client": "Skyeng",
-    "text": ""
+    "text": "",
+    "done": "FDM-печать, состарено под старый камень"
    },
    "en": {
     "title": "ancient statuette",
     "client": "Skyeng",
-    "text": ""
-   }
+    "text": "",
+    "done": "FDM print, aged to look like old stone"
+   },
+   "materials": [
+    "имитация камня"
+   ],
+   "tech": "FDM",
+   "size": "25 см"
   },
   {
    "id": "props-1",
@@ -338,7 +425,14 @@
    "png": "img/egg.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/egg-1.jpg",
+    "img/egg-2.jpg",
+    "img/egg-3.jpg",
+    "img/egg-4.jpg",
+    "img/egg-5.jpg",
+    "img/egg-6.jpg"
+   ],
    "ru": {
     "title": "яйцо динозавра",
     "client": "",
@@ -347,10 +441,12 @@
    "en": {
     "title": "dinosaur egg",
     "client": "",
-    "text": ""
+    "text": "",
+    "tech": "SLA & FDM"
    },
    "spin": "img/egg-spin.webp",
-   "hero": true
+   "hero": true,
+   "tech": "SLA и FDM"
   },
   {
    "id": "props-2",
@@ -362,13 +458,21 @@
    "ru": {
     "title": "чаша",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "SLA-печать, состаренное золото"
    },
    "en": {
     "title": "bowl",
     "client": "",
-    "text": ""
-   }
+    "text": "",
+    "done": "SLA print, aged gold"
+   },
+   "materials": [
+    "состаренное золото"
+   ],
+   "tech": "SLA",
+   "size": "25 × 16 × 16 см",
+   "hidden": true
   },
   {
    "id": "props-3",
@@ -386,7 +490,8 @@
     "title": "small office props",
     "client": "",
     "text": ""
-   }
+   },
+   "hidden": true
   },
   {
    "id": "props-4",
@@ -462,7 +567,8 @@
     "title": "grand hotel",
     "client": "",
     "text": ""
-   }
+   },
+   "hidden": true
   },
   {
    "id": "props-8",
@@ -480,43 +586,141 @@
     "title": "old house",
     "client": "",
     "text": ""
-   }
+   },
+   "hidden": true
   },
   {
    "id": "props-9",
    "cat": "props",
-   "png": "",
+   "png": "img/minifurn.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/mono-1.jpg",
+    "img/mono-2.jpg",
+    "img/mono-3.jpg"
+   ],
    "ru": {
-    "title": "мини-мебель · проект «монохром»",
-    "client": "",
-    "text": ""
+    "title": "мини-мебель",
+    "client": "Monochrome",
+    "text": "Миниатюрная мебель и предметы для кампании Monochrome «Гжель»: стулья, вазы, чайная пара, люстра, светильник, торшер, тарелка, молдинги и рама — всё в масштабе кукольного дома.",
+    "format": "кампания «Гжель»",
+    "team": "художник — Дарья Конфисахор",
+    "photoCredit": "Monochrome, кампания «Гжель»"
    },
    "en": {
-    "title": "mini furniture · “monochrome” project",
-    "client": "",
-    "text": ""
-   }
+    "title": "mini furniture",
+    "client": "Monochrome",
+    "text": "Miniature furniture and objects for the Monochrome “Gzhel” campaign: chairs, vases, tea set, chandelier, sconce, floor lamp, plate, mouldings and a window frame — all at dollhouse scale.",
+    "format": "“Gzhel” campaign",
+    "team": "artist — Daria Konfisakhor",
+    "photoCredit": "Monochrome, “Gzhel” campaign"
+   },
+   "label": "Monochrome",
+   "link": "https://monochrome.ru/campaigns/gzhel",
+   "photo": "img/mono-1.jpg",
+   "photoPos": "50% 40%",
+   "info": {
+    "src": "img/mono-info.jpg",
+    "pins": [
+     [
+      16,
+      5,
+      "светильник",
+      "sconce"
+     ],
+     [
+      54,
+      9,
+      "люстра",
+      "chandelier"
+     ],
+     [
+      33,
+      35,
+      "тарелка",
+      "plate"
+     ],
+     [
+      85,
+      20,
+      "рама",
+      "window frame"
+     ],
+     [
+      75,
+      55,
+      "молдинги",
+      "mouldings"
+     ],
+     [
+      60,
+      48,
+      "торшер",
+      "floor lamp"
+     ],
+     [
+      39.5,
+      62,
+      "ваза",
+      "vase"
+     ],
+     [
+      46.5,
+      65,
+      "чайная пара",
+      "tea cup"
+     ],
+     [
+      23,
+      76,
+      "стул",
+      "chair"
+     ],
+     [
+      87,
+      86,
+      "ваза",
+      "vase"
+     ]
+    ]
+   },
+   "spin": "img/minifurn-spin.webp"
   },
   {
    "id": "props-10",
    "cat": "props",
-   "png": "",
+   "png": "img/chess.png",
    "video": "",
    "year": "",
-   "gallery": [],
+   "gallery": [
+    "img/tbank-6.jpg",
+    "img/tbank-2.jpg",
+    "img/tbank-9.jpg",
+    "img/tbank-10.jpg",
+    "img/tbank-11.jpg",
+    "img/tbank-5.jpg",
+    "img/tbank-3.jpg",
+    "img/tbank-4.jpg",
+    "img/tbank-7.jpg",
+    "img/tbank-8.jpg",
+    "img/tbank-1.jpg"
+   ],
    "ru": {
-    "title": "шахматы для тиньков",
-    "client": "",
-    "text": ""
+    "title": "шахматы",
+    "client": "Peshka Club x T-Bank",
+    "text": "",
+    "done": "SLA-печать, роспись"
    },
    "en": {
-    "title": "chess for Tinkoff",
-    "client": "",
-    "text": ""
-   }
+    "title": "chess set",
+    "client": "Peshka Club x T-Bank",
+    "text": "",
+    "done": "SLA print, hand painting"
+   },
+   "tech": "SLA",
+   "label": "Peshka Club x T-Bank",
+   "spin": "img/chess-spin.webp"
   },
   {
    "id": "props-11",
@@ -528,13 +732,86 @@
    "ru": {
     "title": "мигалка",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "прозрачный пластик, подкрашен в синий"
    },
    "en": {
     "title": "flashing beacon",
     "client": "",
+    "text": "",
+    "done": "clear plastic tinted blue"
+   },
+   "materials": [
+    "прозрачные пластики"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "glass",
+   "cat": "props",
+   "png": "img/yulia-sphere.png",
+   "video": "",
+   "year": "",
+   "gallery": [
+    "img/yulia-sphere1-spin.webp",
+    "img/yulia-sphere2-spin.webp",
+    "img/yulia-sphere3-spin.webp",
+    "img/yulia-column-spin.webp",
+    "img/yulia-human-spin.webp"
+   ],
+   "ru": {
+    "title": "объекты под стекло",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "glass-look objects",
+    "client": "",
+    "text": ""
+   },
+   "materials": [
+    "имитация стекла"
+   ],
+   "spin": "img/yulia-sphere-spin.webp"
+  },
+  {
+   "id": "arrows",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "label": "Say No More",
+   "ru": {
+    "title": "наконечники стрел",
+    "client": "Say No More",
+    "text": ""
+   },
+   "en": {
+    "title": "arrowheads",
+    "client": "Say No More",
     "text": ""
    }
+  },
+  {
+   "id": "henderson",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "label": "Henderson",
+   "ru": {
+    "title": "макет",
+    "client": "Henderson",
+    "text": ""
+   },
+   "en": {
+    "title": "scale model",
+    "client": "Henderson",
+    "text": ""
+   },
+   "hidden": true
   },
   {
    "id": "actors",
@@ -566,7 +843,7 @@
     "client": "«Первые» Артисты России 2026",
     "text": "",
     "format": "награда премии",
-    "done": "",
+    "done": "SLA-печать, состаренное золото по запросу заказчика",
     "team": ""
    },
    "en": {
@@ -574,10 +851,48 @@
     "client": "“Pervye” Artists of Russia 2026",
     "text": "",
     "format": "award statuette",
-    "done": "",
+    "done": "SLA print, aged gold to the client’s request",
     "team": ""
    },
-   "photo": "img/actors-8.jpg"
+   "photo": "img/actors-8.jpg",
+   "materials": [
+    "состаренное золото"
+   ],
+   "tech": "SLA"
+  },
+  {
+   "id": "goddess",
+   "cat": "awards",
+   "png": "img/goddess.png",
+   "video": "",
+   "year": "2026",
+   "label": "Королева маркетплейса",
+   "photo": "img/goddess-1.jpg",
+   "photoPos": "50% 35%",
+   "gallery": [
+    "img/goddess-1.jpg",
+    "img/goddess-2.jpg",
+    "img/goddess-3.jpg",
+    "img/goddess-4.jpg",
+    "img/goddess-5.jpg",
+    "img/goddess-6.jpg",
+    "img/goddess-r1.jpg",
+    "img/goddess-r2.jpg",
+    "img/goddess-r3.jpg"
+   ],
+   "ru": {
+    "title": "богиня маркетплейса",
+    "client": "шоу «Королева маркетплейса»",
+    "format": "статуэтка-награда",
+    "text": ""
+   },
+   "en": {
+    "title": "marketplace goddess",
+    "client": "“Marketplace Queen” show",
+    "format": "award statuette",
+    "text": ""
+   },
+   "spin": "img/goddess-spin.webp"
   },
   {
    "id": "knife",
@@ -595,7 +910,8 @@
     "title": "ice arbiter",
     "client": "PUBG Mobile",
     "text": ""
-   }
+   },
+   "hidden": true
   },
   {
    "id": "awards-1",
@@ -607,13 +923,18 @@
    "ru": {
     "title": "наушники",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "прозрачный пластик, подкрашен в синий по запросу заказчика"
    },
    "en": {
     "title": "headphones",
     "client": "",
-    "text": ""
-   }
+    "text": "",
+    "done": "clear plastic tinted blue to the client’s request"
+   },
+   "materials": [
+    "прозрачные пластики"
+   ]
   },
   {
    "id": "awards-2",
@@ -625,13 +946,18 @@
    "ru": {
     "title": "статуэтки про",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "имитация камня графитовой пудрой"
    },
    "en": {
     "title": "PRO statuettes",
     "client": "",
-    "text": ""
-   }
+    "text": "",
+    "done": "stone imitation with graphite powder"
+   },
+   "materials": [
+    "имитация камня"
+   ]
   },
   {
    "id": "awards-3",
@@ -643,13 +969,18 @@
    "ru": {
     "title": "предпринималити",
     "client": "",
-    "text": ""
+    "text": "",
+    "done": "прозрачный пластик, подкрашен в цвет бренда"
    },
    "en": {
     "title": "predprinimaLITI",
     "client": "",
-    "text": ""
-   }
+    "text": "",
+    "done": "clear plastic tinted in the brand colour"
+   },
+   "materials": [
+    "прозрачные пластики"
+   ]
   },
   {
    "id": "pink-girl",
@@ -658,30 +989,113 @@
    "hero": true,
    "png": "img/pink-girl.png",
    "video": "",
-   "year": "",
+   "year": "2026",
    "gallery": [
     "img/girl-1.jpg",
     "img/girl-2.jpg",
     "img/girl-3.jpg"
    ],
    "ru": {
-    "title": "розовая девочка",
+    "title": "брелок",
     "client": "skvoznojē",
     "text": "Брелоки для подарочных наборов к дропу певицы.",
-    "format": "мерч, подарочный набор",
-    "done": "",
+    "format": "25 штук в наборе",
+    "done": "прозрачный пластик, подкрашен по запросу заказчика",
     "team": ""
    },
    "en": {
-    "title": "pink girl",
+    "title": "keychain",
     "client": "skvoznojē",
     "text": "Keychains for the gift sets of a singer’s merch drop.",
-    "format": "merch, gift set",
-    "done": "",
+    "format": "25 pieces per set",
+    "done": "clear plastic, tinted to the client’s request",
     "team": ""
    },
    "spin": "img/girl-spin.webp",
-   "photo": "img/girl-1.jpg"
+   "photo": "img/girl-1.jpg",
+   "materials": [
+    "прозрачные пластики"
+   ],
+   "photoPos": "50% 85%",
+   "label": "skvoznojē"
+  },
+  {
+   "id": "corset-horns",
+   "cat": "collection",
+   "png": "img/corset-horns.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "корсет с рогами",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "horned corset",
+    "client": "",
+    "text": ""
+   },
+   "spin": "img/corset-horns-spin.webp"
+  },
+  {
+   "id": "corset-wings",
+   "cat": "collection",
+   "png": "img/corset-wings.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "корсет с крыльями",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "winged corset",
+    "client": "",
+    "text": ""
+   },
+   "materials": [
+    "металл"
+   ],
+   "spin": "img/corset-wings-spin.webp"
+  },
+  {
+   "id": "mask",
+   "cat": "collection",
+   "png": "img/mask.png",
+   "spin": "img/mask-spin.webp",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "чёрная маска",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "black mask",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "candle",
+   "cat": "collection",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "подсвечник «птичья лапа»",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "bird-foot candlestick",
+    "client": "",
+    "text": ""
+   }
   }
  ]
 }
