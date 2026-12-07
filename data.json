@@ -1,0 +1,687 @@
+{
+ "categories": [
+  {
+   "id": "jewelry",
+   "ru": "украшения",
+   "en": "jewelry"
+  },
+  {
+   "id": "stage",
+   "ru": "сценические элементы",
+   "en": "stage pieces"
+  },
+  {
+   "id": "props",
+   "ru": "реквизит",
+   "en": "props"
+  },
+  {
+   "id": "awards",
+   "ru": "награды",
+   "en": "awards"
+  },
+  {
+   "id": "merch",
+   "ru": "мерч",
+   "en": "merch"
+  }
+ ],
+ "projects": [
+  {
+   "id": "halo",
+   "cat": "jewelry",
+   "featured": true,
+   "hero": true,
+   "png": "img/halo.png",
+   "video": "",
+   "year": "2026",
+   "photo": "img/halo-look-1.jpg",
+   "gallery": [
+    "img/halo-look-1.jpg",
+    "img/halo-look-2.jpg",
+    "img/halo-look-3.jpg",
+    "img/halo-look-4.jpg",
+    "img/halo-p-1.jpg",
+    "img/halo-p-2.jpg",
+    "img/halo-p-3.jpg",
+    "img/halo-raw.jpg",
+    "img/halo-mfw-1.jpg",
+    "img/halo-mfw-2.jpg",
+    "img/halo-mfw-3.jpg",
+    "img/halo-mfw-4.jpg",
+    "img/halo-mfw-5.jpg",
+    "img/halo-mfw-6.jpg",
+    "img/halo-mfw-7.jpg",
+    "img/halo-mfw-8.jpg",
+    "img/halo-mfw-9.jpg",
+    "img/halo-mfw-10.jpg",
+    "img/halo-r-1.jpg",
+    "img/halo-r-2.jpg",
+    "img/halo-r-3.jpg",
+    "img/halo-r-4.jpg",
+    "img/halo-r-5.jpg"
+   ],
+   "ru": {
+    "title": "нимб",
+    "client": "Maison Suzanna Bars",
+    "text": "",
+    "format": "коллекция Maison Suzanna Bars, Московская неделя моды, 2026",
+    "done": "моделирование, печать, покраска",
+    "team": ""
+   },
+   "en": {
+    "title": "halo",
+    "client": "Maison Suzanna Bars",
+    "text": "",
+    "format": "Maison Suzanna Bars collection, Moscow Fashion Week, 2026",
+    "done": "modeling, printing, painting",
+    "team": ""
+   },
+   "spin": "img/halo-spin.webp"
+  },
+  {
+   "id": "showme",
+   "cat": "jewelry",
+   "hero": true,
+   "png": "img/showme.png",
+   "video": "",
+   "year": "2026",
+   "photo": "img/showme-2.jpg",
+   "gallery": [
+    "img/showme-1.jpg",
+    "img/showme-2.jpg",
+    "img/showme-3.jpg",
+    "img/showme-4.jpg"
+   ],
+   "ru": {
+    "title": "show me",
+    "client": "Алеся Кафельникова",
+    "text": "Элемент на костюм для клипа Алеси Кафельниковой. Создали сам элемент, протестировали разные размеры и прочность креплений. Покрытие — химическое серебрение.",
+    "format": "элемент костюма для клипа",
+    "done": "моделирование, тесты размеров и креплений, химическое серебрение",
+    "team": "художник по костюму — @http.xtyqt"
+   },
+   "en": {
+    "title": "show me",
+    "client": "Alesya Kafelnikova",
+    "text": "A costume piece for Alesya Kafelnikova’s music video. We designed the piece and tested different sizes and the strength of the fastenings. Finish: chemical silvering.",
+    "format": "costume piece for a music video",
+    "done": "modeling, size and fastening tests, chemical silvering",
+    "team": "costume designer — @http.xtyqt"
+   },
+   "spin": "img/showme-spin.webp"
+  },
+  {
+   "id": "jewelry-1",
+   "cat": "jewelry",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "этнические украшения сати 2",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "SATI ethnic jewelry 2",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "souffle",
+   "cat": "jewelry",
+   "hero": true,
+   "png": "img/souffle.png",
+   "spin": "img/souffle-spin.webp",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "souffle",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "souffle",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "stage-1",
+   "cat": "stage",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "этнические украшения для сати",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "ethnic ornaments for SATI",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "stage-2",
+   "cat": "stage",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "стойка для микрофона для сати",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "microphone stand for SATI",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "stage-3",
+   "cat": "stage",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "органическое украшение для стойки микрофона",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "organic microphone stand ornament",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "medal",
+   "cat": "props",
+   "featured": false,
+   "hero": true,
+   "png": "img/medal.png",
+   "spin": "img/medal-spin.webp",
+   "video": "",
+   "year": "2026",
+   "gallery": [],
+   "ru": {
+    "title": "медальон «древо жизни»",
+    "client": "",
+    "text": "",
+    "format": "реквизит для фильма",
+    "done": "SLA-печать, покраска под состаренное золото, состаривание",
+    "team": ""
+   },
+   "en": {
+    "title": "tree of life medallion",
+    "client": "",
+    "text": "",
+    "format": "film prop",
+    "done": "SLA printing, aged-gold paint, distressing",
+    "team": ""
+   }
+  },
+  {
+   "id": "sphere",
+   "cat": "props",
+   "hero": true,
+   "png": "img/frame.png",
+   "video": "",
+   "year": "2026",
+   "gallery": [],
+   "ru": {
+    "title": "гибкая обрешетка для шара",
+    "client": "",
+    "text": "Изготавливали два варианта: один гибкий, другой нет.",
+    "format": "реквизит для кино",
+    "done": "печать PETG и TPU, покраска, состаривание"
+   },
+   "en": {
+    "title": "flexible lattice for a sphere",
+    "client": "",
+    "text": "We made two versions: one flexible, one rigid.",
+    "format": "film prop",
+    "done": "PETG and TPU printing, painting, distressing"
+   },
+   "spin": "img/frame-spin.webp"
+  },
+  {
+   "id": "crest",
+   "cat": "props",
+   "featured": false,
+   "hero": true,
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "герб с рыбой",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "fish crest",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "cosmonaut",
+   "cat": "props",
+   "hero": true,
+   "png": "img/cosmonaut.png",
+   "spin": "img/cosmonaut-spin.webp",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "космонавт",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "cosmonaut",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "venus",
+   "cat": "props",
+   "featured": true,
+   "hero": true,
+   "png": "img/venus.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "венера с кошкой",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "venus with a cat",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "statue",
+   "cat": "props",
+   "hero": true,
+   "png": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "античная статуэтка",
+    "client": "Skyeng",
+    "text": ""
+   },
+   "en": {
+    "title": "ancient statuette",
+    "client": "Skyeng",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-1",
+   "cat": "props",
+   "png": "img/egg.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "яйцо динозавра",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "dinosaur egg",
+    "client": "",
+    "text": ""
+   },
+   "spin": "img/egg-spin.webp",
+   "hero": true
+  },
+  {
+   "id": "props-2",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "чаша",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "bowl",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-3",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "мелкий реквизит для офиса",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "small office props",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-4",
+   "cat": "props",
+   "png": "img/mushrooms.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "грибы",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "mushrooms",
+    "client": "",
+    "text": ""
+   },
+   "spin": "img/mushrooms-spin.webp",
+   "hero": true
+  },
+  {
+   "id": "props-5",
+   "cat": "props",
+   "png": "img/house.png",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "макет «дом обгоревший»",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "model: burnt house",
+    "client": "",
+    "text": ""
+   },
+   "spin": "img/house-spin.webp",
+   "hero": true
+  },
+  {
+   "id": "props-6",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "макет «дом целый»",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "model: house, intact",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-7",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "гранд отель",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "grand hotel",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-8",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "старый дом",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "old house",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-9",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "мини-мебель · проект «монохром»",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "mini furniture · “monochrome” project",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-10",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "шахматы для тиньков",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "chess for Tinkoff",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "props-11",
+   "cat": "props",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "мигалка",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "flashing beacon",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "actors",
+   "cat": "awards",
+   "featured": true,
+   "hero": true,
+   "png": "img/actors.png",
+   "spin": "img/actors-spin.webp",
+   "video": "",
+   "year": "2026",
+   "gallery": [
+    "img/actors-1.jpg",
+    "img/actors-2.jpg",
+    "img/actors-3.jpg",
+    "img/actors-4.jpg",
+    "img/actors-5.jpg",
+    "img/actors-6.jpg",
+    "img/actors-7.jpg",
+    "img/actors-8.jpg",
+    "img/actors-9.jpg",
+    "img/actors-10.jpg",
+    "img/actors-11.jpg",
+    "img/actors-12.jpg",
+    "img/actors-13.jpg",
+    "img/actors-14.jpg"
+   ],
+   "ru": {
+    "title": "статуэтка для награды актёров",
+    "client": "«Первые» Артисты России 2026",
+    "text": "",
+    "format": "награда премии",
+    "done": "",
+    "team": ""
+   },
+   "en": {
+    "title": "actors’ award statuette",
+    "client": "“Pervye” Artists of Russia 2026",
+    "text": "",
+    "format": "award statuette",
+    "done": "",
+    "team": ""
+   },
+   "photo": "img/actors-8.jpg"
+  },
+  {
+   "id": "knife",
+   "cat": "awards",
+   "featured": false,
+   "hero": true,
+   "png": "",
+   "gallery": [],
+   "ru": {
+    "title": "ледяной арбитр",
+    "client": "PUBG Mobile",
+    "text": ""
+   },
+   "en": {
+    "title": "ice arbiter",
+    "client": "PUBG Mobile",
+    "text": ""
+   }
+  },
+  {
+   "id": "awards-1",
+   "cat": "awards",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "наушники",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "headphones",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "awards-2",
+   "cat": "awards",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "статуэтки про",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "PRO statuettes",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "awards-3",
+   "cat": "awards",
+   "png": "",
+   "video": "",
+   "year": "",
+   "gallery": [],
+   "ru": {
+    "title": "предпринималити",
+    "client": "",
+    "text": ""
+   },
+   "en": {
+    "title": "predprinimaLITI",
+    "client": "",
+    "text": ""
+   }
+  },
+  {
+   "id": "pink-girl",
+   "cat": "merch",
+   "featured": true,
+   "hero": true,
+   "png": "img/pink-girl.png",
+   "video": "",
+   "year": "",
+   "gallery": [
+    "img/girl-1.jpg",
+    "img/girl-2.jpg",
+    "img/girl-3.jpg"
+   ],
+   "ru": {
+    "title": "розовая девочка",
+    "client": "skvoznojē",
+    "text": "Брелоки для подарочных наборов к дропу певицы.",
+    "format": "мерч, подарочный набор",
+    "done": "",
+    "team": ""
+   },
+   "en": {
+    "title": "pink girl",
+    "client": "skvoznojē",
+    "text": "Keychains for the gift sets of a singer’s merch drop.",
+    "format": "merch, gift set",
+    "done": "",
+    "team": ""
+   },
+   "spin": "img/girl-spin.webp",
+   "photo": "img/girl-1.jpg"
+  }
+ ]
+}

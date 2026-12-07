@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Azovkina 3D studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихое портфолио — белый, мелкая типографика, предметы говорят сами
+   IDEA: светлая версия каталога Surrealium: сетка из тонких линий, PNG-модели без карточек
+   PICTURE: лента 3D-моделей, которые едут и вращаются; фото проектов с фестончатым краем
+   COLOUR and TYPE: белый, чернила #1d1e16, линии #e2ded4, золото #b38d4a; Inter 200–500, всё строчными
+   LAYOUT: шапка (имя · меню · ☰), лента, 4 раздела (сетка + проект), оверлей проекта, меню */
+:root{color-scheme:light;--ink:#1d1e16;--mute:#6f6c60;--line:#e2ded4;--gold:#b38d4a;--soft:#f2f0eb;--ph:#d6d0c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h2,h3{font-weight:300;margin:0;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.u{position:relative;padding-bottom:4px}.u::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.ph{border:1px dashed var(--ph);border-radius:50% 50% 14px 14px/38% 38% 14px 14px;display:grid;place-items:center;color:var(--mute);font-size:11px}
+.star{position:absolute;pointer-events:none;width:var(--s,20px);height:auto;animation:tw 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes tw{50%{opacity:.35;transform:scale(.8) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca6"/><stop offset=".5" stop-color="#b38d4a"/><stop offset="1" stop-color="#7d5f2a"/></linearGradient>
+  <symbol id="spark" viewBox="-50 -50 100 100"><path d="M0-50C3-14 14-3 50 0 14 3 3 14 0 50-3 14-14 3-50 0-14-3-3-14 0-50Z" fill="url(#g)"/><path d="M0-26C1.5-7 7-1.5 26 0 7 1.5 1.5 7 0 26-1.5 7-7 1.5-26 0-7-1.5-1.5-7 0-26Z" fill="url(#g)" transform="rotate(45)" opacity=".8"/></symbol>
+</defs></svg>
+
+<style>
+.hdr{position:sticky;top:0;z-index:30;height:64px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;gap:20px}
+.who{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.who b{font-weight:400;letter-spacing:.04em}
+.nav{display:flex;gap:28px}
+.nav a{color:var(--mute);padding:8px 0}.nav a[aria-current]{color:var(--ink)}
+.burger{justify-self:end;width:44px;height:44px;display:grid;place-items:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:24px;height:1px;background:var(--ink);position:relative;content:"";transition:.25s}
+.burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
+.menu-open .burger i{background:transparent}.menu-open .burger i::before{top:0;transform:rotate(45deg)}.menu-open .burger i::after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){.nav{display:none}.hdr{grid-template-columns:1fr auto;padding:0 16px}.who span{display:none}}
+.menu{position:fixed;inset:64px 0 auto;z-index:29;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,7fr) minmax(0,4fr);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+.menu-open .menu{opacity:1;transform:none;pointer-events:auto}
+.menu section{padding:32px 0 24px;border-right:1px solid var(--line)}
+.menu .k{color:var(--gold);font-size:11px;letter-spacing:.1em;padding:0 40px 16px;display:block}
+.menu a.row{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:1px solid var(--line);font:300 clamp(22px,2.2vw,30px)/1.2 Inter,sans-serif;letter-spacing:-.02em}
+.menu a.row:hover{background:var(--soft)}
+.menu a.row span{font-size:16px;color:var(--mute)}
+.menu .side a{display:block;padding:6px 40px;font-size:15px;color:var(--mute)}.menu .side a:hover{color:var(--ink)}
+.menu .lang{grid-column:1/-1;border-top:1px solid var(--line);padding:18px 40px;display:flex;gap:12px;font-size:12px;letter-spacing:.06em}
+.menu .lang button{color:var(--mute);min-height:32px}.menu .lang button[aria-pressed=true]{color:var(--ink)}
+@media(max-width:760px){.menu{grid-template-columns:1fr;max-height:calc(100vh - 64px);overflow:auto}.menu section{border-right:0;border-bottom:1px solid var(--line)}.menu a.row{padding:14px 16px}.menu .k,.menu .side a,.menu .lang{padding-inline:16px}}
+</style>
+<header class="hdr">
+  <a class="who" href="#top"><b data-t="name"></b><span class="mute" data-t="role"></span></a>
+  <nav class="nav" aria-label="main">
+    <a href="#top" aria-current="page" class="u" data-t="studio"></a>
+    <a href="#production" data-soon data-t="prod"></a>
+    <a href="#about" data-soon data-t="about"></a>
+    <a href="#contact" data-t="contact"></a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="menu"><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <section><span class="k" data-t="studio"></span><div id="menuCats"></div></section>
+  <section><span class="k" data-t="prod"></span><div id="menuProd"></div></section>
+  <section class="side" style="border-right:0"><span class="k" data-t="contact"></span>
+    <a href="#contact">instagram</a><a href="#contact">telegram</a><a href="#contact">email</a><a href="#about" data-soon data-t="about" style="color:var(--ink)"></a>
+  </section>
+  <div class="lang"><button data-lang="ru" aria-pressed="true">РУ</button><span class="mute">/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+
+<style>
+.shot{position:relative;height:min(78vh,56vw);min-height:320px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.tri{display:grid;place-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);height:min(80vh,46vw)}
+.shot.tri figure{position:relative;margin:0;overflow:hidden;background:#111}
+@media(max-width:600px){.shot.tri{grid-template-columns:1fr;height:115vw}.shot.tri figure:not(:nth-child(2)){display:none}}
+.shot .ph2{border:1px dashed var(--ph);position:absolute;inset:24px 40px;display:grid;place-items:center;color:var(--mute);font-size:12px;letter-spacing:.06em}
+.hero{position:relative;height:clamp(220px,22vw,290px);overflow:hidden;border-bottom:1px solid var(--line)}
+.band{position:absolute;left:0;right:0;top:0;bottom:28px}
+.m{position:absolute;bottom:0;width:150px;height:180px;margin-left:-75px;transform-origin:50% 100%;cursor:pointer;will-change:transform}
+.m img,.m video{width:100%;height:100%;object-fit:contain;display:block}
+.m .ph{position:absolute;inset:8% 10% 4%}
+.m::after{content:"";position:absolute;left:22%;right:22%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(rgba(29,30,22,.16),transparent 70%)}
+.hcap{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:var(--mute);letter-spacing:.04em;transition:opacity .3s}
+@media(max-width:600px){.m{width:115px;height:140px;margin-left:-57px}.shot .ph2{inset:16px}}
+</style>
+<main id="top">
+<section class="shot" id="shot" aria-label="hero shot"><div class="ph2" data-t="shot"></div></section>
+<section class="hero" aria-label="models">
+  <img class="star" src="img/star.png" alt="" style="--s:28px;left:30%;top:14%" aria-hidden="true">
+  <img class="star" src="img/star.png" alt="" style="--s:16px;left:63%;top:22%;--d:1.3s" aria-hidden="true">
+  <img class="star" src="img/star.png" alt="" style="--s:22px;left:84%;top:10%;--d:2s" aria-hidden="true">
+  <img class="star" src="img/star.png" alt="" style="--s:13px;left:12%;top:58%;--d:.7s" aria-hidden="true">
+  <div class="band" id="band"></div>
+</section>
+
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 40px 20px}
+.sec-head h2{font-size:30px;display:flex;gap:8px;align-items:flex-start}
+.sec-head h2 sup{font-size:11px;color:var(--gold);letter-spacing:0;font-weight:400;margin-top:4px}
+.sec-head button{margin-top:12px}
+.sub{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid var(--line);padding-left:40px;font-size:11px;letter-spacing:.04em}
+.sub .arr{display:flex;height:100%}
+.sub .arr button{width:44px;height:100%;border-left:1px solid var(--line);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.grid .cell:nth-child(n+5){display:none}
+.open .grid .cell:nth-child(n+5){display:flex}
+.cell:nth-child(n+5){border-top:1px solid var(--line)}
+.cell{scroll-snap-align:start;border-right:1px solid var(--line);display:flex;flex-direction:column;text-align:left;background:#fff}
+.cell .pic{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:14%}
+.cell .pic img,.cell .pic video{width:100%;height:100%;object-fit:contain;transition:transform .6s ease}
+.cell .pic .ph{width:56%;height:72%}
+.cell .pic::after{content:"";position:absolute;left:32%;right:32%;bottom:9%;height:10px;border-radius:50%;background:radial-gradient(rgba(29,30,22,.13),transparent 70%)}
+.cell:hover .pic img{transform:scale(1.04)}
+.cell .nm{padding:4px 20px 14px;font-size:13px}
+.cell .meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:13px 20px;font-size:11px;color:var(--mute);margin-top:auto}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cell:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.sec-head,.sub{padding-left:16px}.sec-head{padding-right:16px}}
+
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:clamp(220px,20vw,300px);grid-template-rows:minmax(0,1fr);border-bottom:1px solid var(--line);position:relative}
+.scal{--r:13px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:12px;
+  -webkit-mask:radial-gradient(var(--r) at calc(100% - var(--r)) 50%,#000 98%,#0000) right/calc(2*var(--r)) calc(2*var(--r)) repeat-y,linear-gradient(#000 0 0) left/calc(100% - var(--r)) 100% no-repeat;
+  mask:radial-gradient(var(--r) at calc(100% - var(--r)) 50%,#000 98%,#0000) right/calc(2*var(--r)) calc(2*var(--r)) repeat-y,linear-gradient(#000 0 0) left/calc(100% - var(--r)) 100% no-repeat}
+.scal{position:relative;overflow:hidden}.scal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.feat .txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px 40px}
+.feat .k{font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.feat h3{font-size:28px}
+.feat p{font-size:15px;line-height:1.6;max-width:26em;margin:0}
+@media(max-width:760px){.feat{grid-template-columns:1fr;height:auto}.scal{aspect-ratio:4/3;-webkit-mask:none;mask:none}}
+</style>
+<div id="sections"></div>
+
+<style>
+.foot{display:grid;grid-template-columns:1fr auto;gap:20px;padding:40px;border-bottom:1px solid var(--line)}
+.foot .links{display:flex;gap:24px;flex-wrap:wrap}
+.foot .links a{color:var(--mute)}.foot .links a:hover{color:var(--ink)}
+.foot small{grid-column:1/-1;color:var(--mute);font-size:11px}
+@media(max-width:600px){.foot{grid-template-columns:1fr;padding:32px 16px}}
+</style>
+<footer class="foot" id="contact">
+  <div><b style="font-weight:400" data-t="name"></b> <span class="mute" data-t="role"></span></div>
+  <div class="links"><a href="#contact">instagram</a><a href="#contact">telegram</a><a href="#contact">email</a></div>
+  <small data-t="draft"></small>
+</footer>
+</main>
+
+<style>
+.pj{position:fixed;inset:0;z-index:50;background:#fff;display:none;grid-template-columns:minmax(0,11fr) minmax(0,6fr);overflow:auto}
+.pj.on{display:grid}
+.pj .top{grid-column:1/-1;height:64px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 40px;position:sticky;top:0;background:#fff;z-index:2}
+.gal{padding:40px;border-right:1px solid var(--line)}
+.lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lay button{position:relative;aspect-ratio:4/5;background:var(--soft);border-radius:4px;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:11px;cursor:zoom-in}
+.lay button:first-child{grid-column:1/-1;aspect-ratio:16/10;background:#fff}
+.lay button:first-child .ph{width:30%;height:80%}
+.lay img,.lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.lay button:first-child img,.lay button:first-child video{object-fit:contain}
+.lay button:hover img{transform:scale(1.02)}
+.lb{position:fixed;inset:0;z-index:70;background:#fff;display:none;place-items:center;padding:64px 80px}
+.lb.on{display:grid}
+.lb img,.lb video{max-width:100%;max-height:calc(100vh - 128px);object-fit:contain}
+.lb .ph{width:min(60vw,520px);aspect-ratio:4/5;border-radius:4px;border-style:solid;background:var(--soft)}
+.lb .x{position:absolute;top:20px;right:40px}
+.lb .nav2{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:16px}
+.lb .cnt{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+@media(max-width:600px){.lay{grid-template-columns:1fr}.lb{padding:56px 16px}}
+.info{padding:56px 40px;display:flex;flex-direction:column;gap:26px}
+.info .k{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.info h3{font-size:clamp(26px,2.6vw,34px);line-height:1.15}
+.info h3 span{color:var(--mute)}
+.info p{font-size:15px;line-height:1.65;margin:0}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rows div span:first-child{color:var(--mute)}
+.pn{display:flex;justify-content:space-between;font-size:13px;margin-top:auto}
+@media(max-width:900px){.pj{grid-template-columns:1fr}.gal{border-right:0;padding:16px}.info{padding:24px 16px 48px}.pj .top{padding:0 16px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1}
+</style>
+<div class="pj" id="pj" role="dialog" aria-modal="true" aria-labelledby="pjTitle">
+  <div class="top"><span class="k mute" id="pjCrumb"></span><button id="pjClose" data-t="close" aria-label="close" style="font-size:26px;font-weight:300;width:44px;height:44px"></button></div>
+  <div class="gal"><div class="lay" id="lay"></div></div>
+  <div class="info">
+    <h3 id="pjTitle"></h3>
+    <p id="pjText"></p>
+    <div class="rows" id="pjRows"></div>
+    <div class="pn"><button id="pjPrev" class="mute"></button><button id="pjNext"></button></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbClose" aria-label="close" style="font-size:26px;font-weight:300;width:44px;height:44px"></button><button class="nav2" id="lbPrev" style="left:24px" aria-label="prev">←</button><div id="lbBody" style="display:grid;place-items:center;width:100%;height:100%"></div><button class="nav2" id="lbNext" style="right:24px" aria-label="next">→</button><span class="cnt" id="lbCnt"></span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T = {
+  ru:{name:'мария азовкина',role:'— художник-постановщик и 3d-художник',studio:'3d-студия',prod:'продакшн-дизайн',about:'обо мне',contact:'контакты',all:'все работы  ↓',less:'свернуть  ↑',sub:'моделирование · печать · отделка',project:'проект',view:'смотреть проект  →',photo:'фото / кадр из проекта',close:'×',prev:'←  предыдущий',next:'следующий проект  →',soon:'раздел скоро появится',
+      rProject:'проект',rFormat:'формат',rYear:'год',rDone:'что сделано',rTeam:'команда',noText:'Контекст проекта: для чего сделан предмет, какая была задача и что получилось в кадре.',
+      prodItems:['короткие метры','реклама','клипы'],g:['3d','кадр','кадр','процесс','процесс','печать','на площадке'],draft:'Черновик: тексты и картинки заполняются в data.json.',shot:'херо-шот · фото или видео'},
+  en:{name:'maria azovkina',role:'— production designer & 3d artist',studio:'3d studio',prod:'production design',about:'about',contact:'contact',all:'all works  ↓',less:'collapse  ↑',sub:'modeling · printing · finishing',project:'project',view:'view project  →',photo:'photo / still from the project',close:'×',prev:'←  previous',next:'next project  →',soon:'coming soon',
+      rProject:'project',rFormat:'format',rYear:'year',rDone:'what was done',rTeam:'team',noText:'Project context: what the piece was made for, what the brief was and how it played on screen.',
+      prodItems:['short films','commercials','music videos'],g:['3d','still','still','process','process','print','on set'],draft:'Draft: texts and images are filled in data.json.',shot:'hero shot · photo or video'}
+};
+let lang = 'ru';
+try { lang = localStorage.getItem('lang') || 'ru'; } catch (e) {}
+let D = {categories:[], projects:[]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = p => (p && p[lang]) || (p && p.ru) || {};
+const media = (p, spin) => p.video ? '<video src="' + esc(p.video) + '" muted loop playsinline preload="metadata"' + (p.png ? ' poster="' + esc(p.png) + '"' : '') + '></video>'
+  : (spin && p.spin) ? '<img src="' + esc(p.spin) + '" alt="' + esc(L(p).title) + '">'
+  : p.png ? '<img src="' + esc(p.png) + '" alt="' + esc(L(p).title) + '" loading="lazy"' + (p.spin ? ' data-spin="' + esc(p.spin) + '" data-still="' + esc(p.png) + '"' : '') + '>' : '<div class="ph">PNG</div>';
+const toast = $('#toast'); let tt;
+const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200); };
+
+function renderStatic() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  $('#menuCats').innerHTML = D.categories.map(c => '<a class="row" href="#' + c.id + '">' + esc(c[lang]) + '<span>→</span></a>').join('');
+  $('#menuProd').innerHTML = t.prodItems.map(s => '<a class="row" href="#production" data-soon>' + esc(s) + '<span>→</span></a>').join('');
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+function renderSections() {
+  const t = T[lang];
+  $('#sections').innerHTML = D.categories.map(c => {
+    const list = D.projects.filter(p => p.cat === c.id);
+    const f = list.find(p => p.featured);
+    const n = String(list.length).padStart(2, '0');
+    return '<section id="' + c.id + '" data-cat="' + c.id + '">' +
+      '<div class="sec-head"><h2>' + esc(c[lang]) + '<sup>' + n + '</sup></h2>' + (list.length > 4 ? '<button class="u" data-toggle>' + t.all + '</button>' : '') + '</div>' +
+      '<div class="grid">' + list.map(p => '<button class="cell" data-p="' + p.id + '"><div class="pic">' + media(p) + '</div><div class="nm">' + esc(L(p).title) + '</div><div class="meta"><span>' + esc(c[lang]) + '</span><span>' + esc(p.year || '—') + '</span></div></button>').join('') + '</div>' +
+      (f ? '<div class="feat"><div class="scal">' + (f.photo ? '<img src="' + esc(f.photo) + '" alt="">' : t.photo) + '</div><div class="txt"><span class="k">' + t.project + '</span><h3>' + esc(L(f).title) + (L(f).client ? ' · ' + esc(L(f).client) : '') + '</h3><p>' + esc(L(f).text || t.noText) + '</p><button class="u" data-p="' + f.id + '">' + t.view + '</button></div>' +
+        '<img class="star" src="img/star.png" alt="" style="--s:22px;right:8%;top:12%" aria-hidden="true"></div>' : '') +
+    '</section>';
+  }).join('');
+}
+
+// hero band
+let heroItems = [], pos = 0, raf;
+function renderBand() {
+  let items = D.projects.filter(p => p.hero && (p.png || p.spin || p.video));
+  while (items.length && items.length < 9) items = items.concat(items);
+  heroItems = items.slice(0, Math.max(9, items.length));
+  heroItems.forEach(p => { if (p.spin) spinURL(p.spin); });
+  $('#band').innerHTML = heroItems.map((p, i) => '<div class="m" data-p="' + p.id + '" data-i="' + i + '">' + media(p) + '</div>').join('');
+  }
+// models drift slowly; one full turn (72 frames @ 24 fps = 3 s) starts as the approach begins, then they freeze while passing the centre zone
+const SPIN_S = 3.0; const DRIFT = 28; let lastT = 0; // DRIFT: px per second
+const blobs = {};
+function spinURL(src) {
+  if (!blobs[src]) blobs[src] = fetch(src).then(r => r.blob()).catch(() => null);
+  return blobs[src].then(b => b ? URL.createObjectURL(b) : src);
+}
+function tick(t) {
+  const band = $('#band'); const W = band.clientWidth; const gap = W < 600 ? 120 : 160; const total = gap * heroItems.length;
+  const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t || 0;
+  const zone = gap * 0.75; // approach starts here; growth and spin share this zone
+  pos = (pos + dt * DRIFT) % total;
+  let best = null, bd = 1e9;
+  [...band.children].forEach((el, i) => {
+    let x = (i * gap - pos) % total; if (x < -gap) x += total;
+    const dx = x - W / 2; const k = Math.max(0, 1 - Math.abs(dx) / zone);
+    el.style.transform = 'translateX(' + x + 'px) scale(' + (0.85 + 0.35 * k) + ')';
+    el.style.left = '0px'; el.style.opacity = Math.min(1, 0.35 + (1 - Math.abs(dx) / (W / 2)) * 0.9);
+    const on = Math.abs(dx) < zone;
+    if (el.dataset.on !== String(on)) {
+      el.dataset.on = on;
+      const im = el.querySelector('img[data-spin]');
+      if (im) {
+        if (im.dataset.url) { URL.revokeObjectURL(im.dataset.url); delete im.dataset.url; }
+        clearTimeout(el._stop);
+        if (on) spinURL(im.dataset.spin).then(u => { if (el.dataset.on === 'true') { if (u.startsWith('blob:')) im.dataset.url = u; im.src = u; el._stop = setTimeout(() => { im.src = im.dataset.still; }, SPIN_S * 1000); } });
+        else im.src = im.dataset.still;
+      }
+      const v = el.querySelector('video'); if (v) { if (on) v.play().catch(() => {}); else v.pause(); }
+    }
+    if (Math.abs(dx) < bd) { bd = Math.abs(dx); best = heroItems[i]; }
+  });
+  raf = requestAnimationFrame(tick);
+}
+
+// project overlay
+let cur = null, gi = 0;
+function gallery(p) { const g = [{kind:'3d'}].concat((p.gallery || []).map(s => ({kind:'img', src:s}))); if (!(p.gallery || []).length) while (g.length < 7) g.push({kind:'ph', i:g.length}); return g; }
+function cellHtml(it, big) {
+  const t = T[lang];
+  if (it.kind === '3d') return media(cur, true);
+  if (it.kind === 'img') return '<img src="' + esc(it.src) + '" alt="" loading="lazy">';
+  return t.g[it.i];
+}
+function showG() {
+  const g = gallery(cur);
+  $('#lay').innerHTML = g.map((it, i) => '<button data-g="' + i + '" aria-label="' + (i + 1) + '">' + cellHtml(it) + '</button>').join('');
+  $('#lay').querySelectorAll('video').forEach(v => v.play().catch(() => {}));
+}
+let lbOn = false;
+function showLB() {
+  const g = gallery(cur), it = g[gi];
+  $('#lbBody').innerHTML = it.kind === 'ph' ? '<div class="ph">' + T[lang].g[it.i] + '</div>' : cellHtml(it);
+  const v = $('#lbBody video'); if (v) v.play().catch(() => {});
+  $('#lbCnt').textContent = (gi + 1) + ' / ' + g.length;
+  $('#lbClose').textContent = T[lang].close;
+  $('#lb').classList.add('on'); lbOn = true;
+}
+function closeLB() { $('#lb').classList.remove('on'); lbOn = false; }
+function openP(id) {
+  const p = D.projects.find(x => x.id === id); if (!p) return;
+  cur = p; gi = 0; const t = T[lang], l = L(p), c = D.categories.find(c => c.id === p.cat);
+  const list = D.projects.filter(x => x.cat === p.cat), i = list.indexOf(p);
+  $('#pjCrumb').textContent = (c ? c[lang] : '') + '  ·  ' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+  $('#pjTitle').innerHTML = esc(l.title) + (l.client ? ' <span>· ' + esc(l.client) + '</span>' : '');
+  $('#pjText').textContent = l.text || t.noText;
+  $('#pjRows').innerHTML = [[t.rProject, l.client], [t.rFormat, l.format], [t.rYear, p.year], [t.rDone, l.done], [t.rTeam, l.team]].map(r => '<div><span>' + r[0] + '</span><span>' + esc(r[1] || '—') + '</span></div>').join('');
+  $('#pjPrev').textContent = t.prev; $('#pjNext').textContent = t.next;
+  $('#pjPrev').dataset.p = list[(i - 1 + list.length) % list.length].id; $('#pjNext').dataset.p = list[(i + 1) % list.length].id;
+  showG(); $('#pj').classList.add('on'); document.body.style.overflow = 'hidden'; $('#pjClose').focus();
+}
+function closeP() { $('#pj').classList.remove('on'); document.body.style.overflow = ''; cur = null; }
+
+function setMenu(on) { document.body.classList.toggle('menu-open', on); $('#burger').setAttribute('aria-expanded', on); }
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-soon]'); if (s) { e.preventDefault(); setMenu(false); say(T[lang].soon); return; }
+  if (e.target.closest('#burger')) { setMenu(!document.body.classList.contains('menu-open')); return; }
+  if (e.target.closest('.menu a')) setMenu(false);
+  const lb = e.target.closest('[data-lang]'); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem('lang', lang); } catch (er) {} renderStatic(); renderSections(); return; }
+  const tg = e.target.closest('[data-toggle]'); if (tg) { const sec = tg.closest('section'); const o = sec.classList.toggle('open'); tg.textContent = o ? T[lang].less : T[lang].all; if (!o) sec.scrollIntoView(); return; }
+  const ar = e.target.closest('[data-dir]'); if (ar) { const g = ar.closest('section').querySelector('.grid'); g.scrollBy({left: g.clientWidth / 2 * +ar.dataset.dir, behavior:'smooth'}); return; }
+  const th = e.target.closest('[data-g]'); if (th) { gi = +th.dataset.g; showLB(); return; }
+  if (e.target.closest('#lbPrev')) { const n = gallery(cur).length; gi = (gi - 1 + n) % n; showLB(); return; }
+  if (e.target.closest('#lbNext')) { gi = (gi + 1) % gallery(cur).length; showLB(); return; }
+  if (e.target.closest('#lbClose')) { closeLB(); return; }
+  if (e.target.closest('#pjClose')) { closeP(); return; }
+  const pb = e.target.closest('[data-p]'); if (pb) { openP(pb.dataset.p); return; }
+});
+document.addEventListener('mouseover', e => { const c = e.target.closest('.cell'); if (!c || c.contains(e.relatedTarget)) return; const v = c.querySelector('video'); if (v) v.play().catch(() => {}); const im = c.querySelector('img[data-spin]'); if (im) im.src = im.dataset.spin; });
+document.addEventListener('mouseout', e => { const c = e.target.closest('.cell'); if (!c || c.contains(e.relatedTarget)) return; const v = c.querySelector('video'); if (v) v.pause(); const im = c.querySelector('img[data-spin]'); if (im) im.src = im.dataset.still; });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (lbOn) closeLB(); else if (cur) closeP(); else setMenu(false); }
+  if (lbOn && e.key === 'ArrowRight') { gi = (gi + 1) % gallery(cur).length; showLB(); }
+  if (lbOn && e.key === 'ArrowLeft') { const n = gallery(cur).length; gi = (gi - 1 + n) % n; showLB(); }
+});
+
+fetch('data.json').then(r => r.json()).then(d => { D = d; }).catch(() => {}).finally(() => {
+  renderStatic(); renderSections(); renderBand();
+  const hs = D.heroShot; if (hs && hs.imgs && hs.imgs.length) { $('#shot').classList.add('tri'); $('#shot').innerHTML = hs.imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''); } else if (hs && (hs.video || hs.img)) $('#shot').innerHTML = hs.video ? '<video src="' + esc(hs.video) + '" autoplay muted loop playsinline' + (hs.poster ? ' poster="' + esc(hs.poster) + '"' : '') + '></video>' : '<img src="' + esc(hs.img) + '" alt="">';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tick(); cancelAnimationFrame(raf); } else tick();
+});
+}
+</script>
+</body>
+</html>
